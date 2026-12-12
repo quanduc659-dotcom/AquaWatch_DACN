@@ -1,0 +1,22 @@
+{
+  "name": "web-gis-dacn",
+  "version": "1.0.0",
+  "description": "Hệ thống Web GIS Quản lý và Giám sát các Điểm Xả Thải Môi trường trên Địa bàn TP. Hồ Chí Minh",
+  "main": "init_db.py",
+  "scripts": {
+    "init-db": "python init_db.py",
+    "backend": "cd backend && python -m app.main",
+    "frontend": "cd frontend && npm run dev",
+    "install-backend": "cd backend && pip install -r requirements.txt",
+    "install-frontend": "cd frontend && npm install"
+  },
+  "keywords": [
+    "web-gis",
+    "environmental-monitoring",
+    "postgis",
+    "fastapi",
+    "react"
+  ],
+  "author": "Khoa CNTT - Trường Đại học Tài nguyên và Môi trường TP.HCM",
+  "license": "MIT"
+}

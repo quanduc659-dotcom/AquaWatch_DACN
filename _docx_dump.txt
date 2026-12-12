@@ -1,0 +1,1024 @@
+================================================================================
+FILE: Báo cáo tiến độ Đồ án chuyên ngành_NguyenHongTuyetNhi_1250080128.docx
+================================================================================
+BÁO CÁO TIẾN ĐỘ ĐỒ ÁN CHUYÊN NGÀNH
+Đề tài: Xây dựng hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường trên địa bàn TP. Hồ Chí Minh giai đoạn 2020 – 2026
+Sinh viên thực hiện: Nguyễn Hồng Tuyết Nhi – MSSV 1250080128 – Lớp 12_ĐH_THMT  - Khóa 2023–2027
+Giảng viên hướng dẫn: Ths. Ngô Tân Khai
+Đơn vị: Khoa Công nghệ Thông tin, Trường Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh
+Kỳ báo cáo: Tuần 5 (21/09/2026 – 27/09/2026) – tuần thứ 5 trên tổng số 15 tuần (24/08/2026 – 04/12/2026)
+CHƯƠNG 1 : TỔNG QUAN
+1. Tổng quan tiến độ
+Đến hết tuần 5, đồ án đã hoàn thành giai đoạn khảo sát – chuẩn bị môi trường – chuẩn hóa dữ liệu – phân tích và thiết kế hệ thống, tương ứng 5/15 tuần (khoảng 33% thời gian kế hoạch). Toàn bộ nền tảng cần thiết cho giai đoạn lập trình (tuần 6 – 10) đã sẵn sàng: môi trường phát triển, cơ sở dữ liệu PostGIS có dữ liệu nền, khung pháp lý QCVN và bộ thiết kế UML/ERD.
+2. Kết quả chi tiết từng tuần
+Tuần 1 – Khảo sát hiện trạng và chốt đề tài
+Khảo sát thực trạng phát sinh nước thải tại TP.HCM: tập trung ở các khu chế xuất, khu công nghiệp (Tân Thuận, Linh Trung, Tân Bình, Hiệp Phước…) và xả ra hệ thống sông Sài Gòn – Đồng Nai cùng mạng lưới kênh rạch nội thành.
+Xác định bất cập trong quản lý hiện nay: dữ liệu phân tán dưới dạng hồ sơ giấy hoặc bảng tính rời rạc; khó tra cứu theo không gian và theo chuỗi thời gian 2020–2026; thiếu công cụ khoanh vùng ảnh hưởng và cảnh báo khi vượt QCVN.
+Đăng ký giảng viên hướng dẫn và chốt tên đề tài.
+Sản phẩm: Phiếu đăng ký đề tài, ghi chú khảo sát hiện trạng.
+Tuần 2 – Hoàn thiện đề cương và dựng môi trường
+Hoàn thiện đề cương gồm: cơ sở khoa học và tính thực tiễn, mục đích, đối tượng và phạm vi, phương pháp nghiên cứu, kết quả dự kiến, kế hoạch 15 tuần; nộp đề cương cho Khoa.
+Khởi tạo dự án trên Visual Studio Code với cấu trúc ba thư mục: backend/ (FastAPI), frontend/ (React.js), database/ (kịch bản SQL).
+Cài đặt môi trường: Python 3.10+, Node.js 18+, PostgreSQL 15 kèm PostGIS 3.3, Git, Postman.
+Sản phẩm: Đề cương đồ án đã nộp; kho mã nguồn và môi trường phát triển chạy được.
+Tuần 3 – Dữ liệu không gian nền và điểm xả thải
+Thu thập và biên tập dữ liệu vector bằng QGIS: ranh giới quận/huyện/TP. Thủ Đức, mạng lưới sông rạch nội thành, hệ thống sông Sài Gòn – Đồng Nai.
+Xây dựng tập dữ liệu mô phỏng dựa trên thực tế cho hơn 500 điểm xả thải của các cơ sở sản xuất, giai đoạn 2020–2026.
+Chuẩn hóa toàn bộ lớp dữ liệu về hệ tọa độ WGS-84 (SRID 4326) và nạp vào PostGIS; tạo chỉ mục không gian GiST để tối ưu truy vấn.
+Sản phẩm: Cơ sở dữ liệu PostGIS có các lớp nền (hành chính, sông rạch) và lớp điểm xả thải.
+Tuần 4 – Tích hợp Google Earth Engine
+Viết kịch bản Python trên VS Code sử dụng earthengine-api để xác thực và truy cập Google Earth Engine.
+Lấy chuỗi ảnh vệ tinh Sentinel-2 theo thời gian cho khu vực TP.HCM, tính chỉ số nước mặt NDWI làm dữ liệu tham chiếu về chất lượng nước mặt (độ đục) giai đoạn 2020–2026.
+Đối chiếu vị trí các điểm xả với đoạn sông, kênh rạch tiếp nhận để làm cơ sở cho phân tích không gian ở các tuần sau.
+Sản phẩm: Kịch bản Python GEE chạy được; tập kết quả NDWI theo chuỗi thời gian.
+Tuần 5 – Khung pháp lý QCVN và thiết kế hệ thống
+Đây là tuần chuyển từ giai đoạn chuẩn bị sang thiết kế, gồm hai nhóm công việc chính.
+a) Nghiên cứu khung pháp lý và quy chuẩn
+Hệ thống hóa Luật Bảo vệ Môi trường 2020 và các văn bản hướng dẫn thi hành.
+Nghiên cứu QCVN 40:2011/BTNMT (nước thải công nghiệp) và QCVN 14:2008/BTNMT (nước thải sinh hoạt), tập trung vào các thông số pH, BOD5, COD, TSS, Amoni.
+Xác định công thức tính giá trị tối đa cho phép Cmax = C × Kq × Kf, trong đó Kq là hệ số theo lưu lượng/dung tích nguồn tiếp nhận và Kf là hệ số theo lưu lượng nguồn thải. Đây là cơ sở để xây dựng module đối sánh QCVN tự động ở tuần 6 và tuần 8.
+Thống nhất quy tắc phân cấp trạng thái: Đạt (xanh), Cảnh báo (vàng, tiệm cận ngưỡng), Vi phạm (đỏ, vượt Cmax) – tương ứng các giá trị DAT, CANH_BAO, VI_PHAM của trường trang_thai_qcvn.
+b) Phân tích và thiết kế hệ thống
+Phân tích quy trình nghiệp vụ gồm bốn bước: thu thập và cập nhật dữ liệu; giám sát và kiểm tra QCVN; phát hiện và cảnh báo sự cố; phân tích vùng đệm và tiếp nhận phản ánh từ người dân.
+Phân tích yêu cầu chức năng theo bốn nhóm: quản lý bản đồ GIS; giám sát và phân tích không gian; tiếp nhận phản ánh; quản trị và báo cáo. Yêu cầu phi chức năng: API truy vấn không gian phản hồi dưới 500 ms, giao diện responsive, mật khẩu mã hóa Bcrypt, xác thực JWT.
+Thiết kế kiến trúc 3 lớp: Presentation (React.js + Leaflet.js + Chart.js), Application (FastAPI + GeoPandas/Shapely), Database (PostgreSQL/PostGIS).
+Vẽ các sơ đồ UML: Use Case, Activity, Sequence, Class.
+Thiết kế ERD không gian với các quan hệ: co_so_xa_thai 1–N diem_xa_thai; diem_xa_thai 1–N quan_trac_moi_truong; quan_huyen 1–N co_so_xa_thai; nguoi_dung 1–N phan_anh_cong_dong.
+Chi tiết hóa hai bảng cốt lõi: diem_xa_thai (cột hình học geom kiểu Point, SRID 4326) và quan_trac_moi_truong (pH, BOD5, COD, TSS, NH4+, thời điểm đo, trạng thái QCVN).
+Xác định cơ chế phân quyền ba vai trò: ROLE_ADMIN, ROLE_INSPECTOR, ROLE_CITIZEN.
+Xác định cách xử lý vùng đệm: dùng ST_Buffer/ST_DWithin trên hệ VN-2000 (EPSG:5899) để bán kính tính theo mét, hoặc quy đổi đơn vị khi làm việc trên WGS-84.
+Sản phẩm: Bộ sơ đồ UML, ERD PostGIS, bảng đặc tả cấu trúc dữ liệu, ghi chú tổng hợp QCVN.
+3. Đánh giá mức độ hoàn thành
+Tiến độ so với kế hoạch: Đúng tiến độ – hoàn thành các đầu việc của tuần 1 đến tuần 5.
+Nền tảng kỹ thuật: Môi trường, cơ sở dữ liệu và dữ liệu nền đã sẵn sàng để chuyển sang lập trình.
+Phần còn lại cần hoàn thiện ở tuần 5: rà soát lại các sơ đồ UML/ERD theo góp ý của GVHD và chốt phiên bản dùng cho báo cáo.
+Rủi ro hiện tại: thấp đến trung bình (xem mục 4).
+4. Khó khăn, rủi ro và hướng xử lý
+5. Kế hoạch các tuần tiếp theo
+Tuần 6 (28/09 – 04/10)
+Lập trình hàm PostGIS phân tích vùng đệm ST_Buffer với các bán kính 200 m, 500 m, 1 km, 5 km.
+Xây dựng công thức tự động hóa QCVN (Cmax = C × Kq × Kf) và hàm phân loại trạng thái.
+Tuần 7 (05/10 – 11/10)
+Lập trình Backend FastAPI, kết nối CSDL PostGIS.
+Xây dựng API xác thực JWT/RBAC và CRUD điểm xả thải.
+Tuần 8 (12/10 – 18/10)
+Endpoint đối sánh QCVN tự động.
+Module xuất báo cáo Excel (pandas, openpyxl) và biên bản PDF (ReportLab) tích hợp QR Code.
+Các tuần 9 – 15 (tóm tắt)
+Tuần 9: khởi tạo Frontend React + Leaflet + Tailwind, hiển thị lớp nền và Popup thuộc tính.
+Tuần 10: màu Marker xanh/vàng/đỏ, Time-Slider 2020–2026, Admin Dashboard (Chart.js), cổng phản ánh của người dân gắn GPS, kết nối Frontend với API.
+Tuần 11: thử nghiệm 3 kịch bản (thao tác bản đồ và truy vấn; phát hiện vi phạm QCVN và cảnh báo; phân tích vùng đệm sự cố), đo hiệu năng, sửa lỗi.
+Tuần 12: viết báo cáo đồ án (Mở đầu, Chương 1, 2, 3, Kết luận) và rà soát toàn bộ.
+Tuần 13: xin nhận xét GVHD, chỉnh sửa lần cuối, luyện bảo vệ.
+Tuần 14: hội đồng báo cáo đồ án theo lịch Khoa.
+Tuần 15: chỉnh sửa theo góp ý của hội đồng.
+CHƯƠNG 2 :  NỘI DUNG CÁC SẢN PHẨM TUẦN 1–5
+Các phụ lục dưới đây là nội dung cụ thể của từng sản phẩm đã nêu trong mục 2
+Phụ lục A. Ghi chú khảo sát hiện trạng quản lý xả thải TP.HCM
+1. Bối cảnh
+TP.HCM tập trung nhiều khu chế xuất, khu công nghiệp (Tân Thuận, Linh Trung, Tân Bình, Hiệp Phước…) và hàng nghìn cơ sở sản xuất, dịch vụ nằm xen kẽ khu dân cư.
+Nước thải đổ ra mạng lưới kênh rạch nội thành và hệ thống sông Sài Gòn – Đồng Nai; áp lực tăng theo tốc độ đô thị hóa và phát triển công nghiệp.
+Giai đoạn 2020 – 2026 là giai đoạn triển khai Luật Bảo vệ Môi trường 2020 và các Nghị định, Thông tư hướng dẫn.
+2. Hiện trạng công tác quản lý
+3. Đánh giá các hệ thống hiện có
+Nhiều phần mềm dừng ở mức quản lý danh mục thuộc tính hoặc bản đồ tĩnh.
+Một số hệ thống GIS chuyên dụng chưa tối ưu cho thiết bị di động, thiếu đối sánh QCVN động và chưa xuất được biên bản kèm ảnh chụp bản đồ.
+4. Kết luận khảo sát và hướng đề tài
+Cần một hệ thống Web GIS tập trung, có khả năng: quản lý đa lớp không gian; đối sánh QCVN và cảnh báo tự động; phân tích vùng đệm ST_Buffer; xem diễn biến theo thời gian 2020 – 2026; xuất báo cáo PDF, Excel; tiếp nhận phản ánh có tọa độ GPS từ người dân.
+5. Ghi chú về phạm vi
+Dữ liệu vị trí được chuẩn hóa bằng QGIS kết hợp dữ liệu mô phỏng theo thực tế; hệ thống không kết nối trạm quan trắc tự động IoT thật.
+Phụ lục B. Kho mã nguồn và môi trường phát triển
+1. Cấu hình môi trường
+2. Cấu trúc kho mã nguồn
+webgis-xathai/
+├── backend/
+│   ├── app/
+│   │   ├── api/         # các router: diem_xa_thai, quan_trac, phan_anh, auth
+│   │   ├── core/        # cấu hình, bảo mật JWT, kết nối CSDL
+│   │   ├── models/      # SQLAlchemy / GeoAlchemy2
+│   │   ├── services/    # QCVN, buffer, xuất báo cáo
+│   │   └── main.py
+│   ├── scripts/         # kịch bản GEE (gee_ndwi.py)
+│   └── requirements.txt
+├── frontend/
+│   ├── src/components/  # Map/, Dashboard/, Reports/
+│   ├── package.json
+│   └── vite.config.js
+├── database/
+│   ├── 01_init.sql      # tạo extension, bảng, chỉ mục
+│   ├── 02_seed_nen.sql  # nạp lớp nền
+│   └── data/            # shapefile / GeoJSON / CSV
+├── docs/                # sơ đồ UML, ERD, ghi chú
+├── .gitignore
+└── README.md
+3. Lệnh khởi tạo và chạy thử
+# Backend
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install fastapi uvicorn sqlalchemy geoalchemy2 psycopg2-binary geopandas shapely pyjwt passlib[bcrypt] earthengine-api
+uvicorn app.main:app --reload
+# kiểm tra: http://127.0.0.1:8000/docs (Swagger UI)
+# Frontend
+cd ../frontend
+npm create vite@latest . -- --template react
+npm install react-leaflet leaflet axios chart.js tailwindcss
+npm run dev
+4. Tiêu chí nghiệm thu môi trường: Swagger UI mở được; kết nối tới PostgreSQL thành công; SELECT PostGIS_Version(); trả về kết quả; trang React hiển thị bản đồ nền Leaflet.
+Phụ lục C. Cơ sở dữ liệu PostGIS: lớp nền và lớp điểm xả thải
+1. Danh mục các lớp dữ liệu
+2. khởi tạo (database/01_init.sql)
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+CREATE TABLE quan_huyen (
+  id        SERIAL PRIMARY KEY,
+  ma_quan   VARCHAR(20),
+  ten_quan  VARCHAR(100) NOT NULL,
+  geom      GEOMETRY(MultiPolygon, 4326)
+);
+
+CREATE TABLE song_rach (
+  id    SERIAL PRIMARY KEY,
+  ten   VARCHAR(150),
+  loai  VARCHAR(50),
+  geom  GEOMETRY(MultiLineString, 4326)
+);
+
+CREATE TABLE co_so_xa_thai (
+  id               SERIAL PRIMARY KEY,
+  ten_co_so        VARCHAR(255) NOT NULL,
+  ma_so_thue       VARCHAR(20),
+  loai_hinh_sx     VARCHAR(100),
+  giay_phep        VARCHAR(100),
+  cong_nghe_xu_ly  VARCHAR(255),
+  dia_chi          VARCHAR(255),
+  quan_huyen_id    INT REFERENCES quan_huyen(id)
+);
+CREATE TABLE diem_xa_thai (
+  id                  SERIAL PRIMARY KEY,
+  ma_co_so            INT REFERENCES co_so_xa_thai(id),
+  ten_diem_xa         VARCHAR(255),
+  luu_luong_thiet_ke  DOUBLE PRECISION,
+  nguon_tiep_nhan     VARCHAR(255),
+  geom                GEOMETRY(Point, 4326)
+);
+CREATE TABLE quan_trac_moi_truong (
+  id               SERIAL PRIMARY KEY,
+  diem_xa_id       INT REFERENCES diem_xa_thai(id),
+  thoi_gian_do     TIMESTAMP,
+  ph               FLOAT,
+  bod5             FLOAT,
+  cod              FLOAT,
+  tss              FLOAT,
+  nh4_plus         FLOAT,
+  trang_thai_qcvn  VARCHAR(50)   -- DAT | CANH_BAO | VI_PHAM
+);
+-- Chỉ mục không gian
+CREATE INDEX idx_quan_huyen_geom  ON quan_huyen  USING GIST (geom);
+CREATE INDEX idx_song_rach_geom   ON song_rach   USING GIST (geom);
+CREATE INDEX idx_diem_xa_geom     ON diem_xa_thai USING GIST (geom);
+CREATE INDEX idx_quan_trac_time   ON quan_trac_moi_truong (diem_xa_id, thoi_gian_do);
+3. Nạp lớp nền từ QGIS/shapefile
+shp2pgsql -s 4326 -I -g geom data/quan_huyen.shp public.quan_huyen | psql -d webgis
+shp2pgsql -s 4326 -I -g geom data/song_rach.shp public.song_rach | psql -d webgis
+4. Truy vấn kiểm tra sau khi nạp
+SELECT COUNT(*) FROM quan_huyen;        -- kỳ vọng 22
+SELECT COUNT(*) FROM diem_xa_thai;      -- kỳ vọng > 500
+SELECT DISTINCT ST_SRID(geom) FROM diem_xa_thai;   -- 4326
+SELECT qh.ten_quan, COUNT(*) AS so_diem
+FROM diem_xa_thai d JOIN quan_huyen qh ON ST_Within(d.geom, qh.geom)
+GROUP BY qh.ten_quan ORDER BY so_diem DESC;
+Phụ lục D. Python GEE và tập kết quả NDWI
+1. Phương pháp
+Nguồn ảnh: bộ ảnh Sentinel-2 mức SR (COPERNICUS/S2_SR_HARMONIZED).
+Chỉ số: NDWI = (B3 − B8) / (B3 + B8) với B3 là dải xanh lục, B8 là cận hồng ngoại.
+Lọc ảnh nhiều mây theo thuộc tính phần trăm mây và lọc điểm ảnh mây bằng dải SCL; lấy trung vị theo tháng.
+Thống kê trung bình NDWI trong vùng đệm 500 m quanh mỗi điểm xả thải, từ 01/2020 đến tháng gần nhất.
+2. backend/scripts/gee_ndwi.py
+import csv
+import calendar
+import ee
+ee.Initialize(project='ten-project-gee')   # thay bằng project GEE của bạn
+BUFFER_M = 500
+START_YEAR, END_YEAR, END_MONTH = 2020, 2026, 9
+# Đọc điểm xả thải từ CSV: diem_xa_id, lon, lat
+features = []
+with open('diem_xa_thai.csv', newline='', encoding='utf-8') as f:
+    for r in csv.DictReader(f):
+        pt = ee.Geometry.Point([float(r['lon']), float(r['lat'])])
+        features.append(ee.Feature(pt.buffer(BUFFER_M), {'diem_xa_id': int(r['diem_xa_id'])}))
+points = ee.FeatureCollection(features)
+def mask_scl(img):
+    scl = img.select('SCL')
+    bad = scl.eq(3).Or(scl.eq(8)).Or(scl.eq(9)).Or(scl.eq(10)).Or(scl.eq(1))
+    return img.updateMask(bad.Not())
+def ndwi(img):
+    return img.normalizedDifference(['B3', 'B8']).rename('NDWI')
+rows = []
+for year in range(START_YEAR, END_YEAR + 1):
+    last_month = END_MONTH if year == END_YEAR else 12
+    for month in range(1, last_month + 1):
+        start = f'{year}-{month:02d}-01'
+        end_day = calendar.monthrange(year, month)[1]
+        end = f'{year}-{month:02d}-{end_day}'
+        col = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+               .filterBounds(points)
+               .filterDate(start, ee.Date(end).advance(1, 'day'))
+               .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 30))
+               .map(mask_scl))
+        n = col.size().getInfo()
+        if n == 0:
+            continue
+        img = col.map(ndwi).median()
+        stats = img.reduceRegions(collection=points, reducer=ee.Reducer.mean(), scale=20).getInfo()
+        for feat in stats['features']:
+            p = feat['properties']
+            rows.append({'diem_xa_id': p['diem_xa_id'], 'nam': year, 'thang': month,
+                         'ndwi_mean': p.get('mean'), 'so_anh': n})
+
+with open('ndwi_theo_thang.csv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.DictWriter(f, fieldnames=['diem_xa_id', 'nam', 'thang', 'ndwi_mean', 'so_anh'])
+    w.writeheader()
+    w.writerows(rows)
+print('Hoàn tất:', len(rows), 'dòng')
+Lưu ý: lần đầu cần chạy earthengine authenticate. Với hơn 500 điểm, bạn có thể chia nhỏ theo năm nếu gặp giới hạn của getInfo().
+3. Cấu trúc tập kết quả ndwi_theo_thang.csv
+Kiểm tra nhanh kết quả: không có điểm nào thiếu cả chuỗi tháng; giá trị NDWI nằm trong khoảng −1 đến 1; tháng mùa mưa có số ảnh ít hơn do mây.
+4. Nạp vào CSDL
+CREATE TABLE ndwi_theo_thang (
+  diem_xa_id INT REFERENCES diem_xa_thai(id),
+  nam INT, thang INT, ndwi_mean FLOAT, so_anh INT,
+  PRIMARY KEY (diem_xa_id, nam, thang)
+);
+\copy ndwi_theo_thang FROM 'ndwi_theo_thang.csv' CSV HEADER
+Phụ lục E. Bộ sơ đồ UML và ERD
+1. Sơ đồ Use Case (theo vai trò)
+Hình 2.1. Sơ đồ Use Case của hệ thống Web GIS quản lý điểm xả thải
+2. Sơ đồ Activity: quy trình đối sánh QCVN và cảnh báo
+Hình 2.2. Sơ đồ Activity quy trình đối sánh QCVN và cảnh báo
+3. Sơ đồ Sequence: tính vùng đệm khi có sự cố
+Hình 2.3. Sơ đồ Sequence phân tích vùng đệm khi xảy ra sự cố
+4. Sơ đồ Class
+Hình 2.4. Sơ đồ Class của hệ thống
+5. Sơ đồ ERD PostGIS
+Hình 2.5. Sơ đồ ERD cơ sở dữ liệu không gian PostGIS
+6. Kiến trúc 3 lớp
+Hình 2.6. Kiến trúc hệ thống ba lớp
+Phụ lục F. Bảng đặc tả cấu trúc dữ liệu
+Bảng diem_xa_thai
+Bảng quan_trac_moi_truong
+Bảng co_so_xa_thai
+Bảng quan_huyen, song_rach
+Bảng nguoi_dung, phan_anh_cong_dong (đề xuất cho tuần 7 và 10)
+Bảng ndwi_theo_thang: khóa chính (diem_xa_id, nam, thang); các cột như Phụ lục D.
+Phụ lục G. Ghi chú tổng hợp QCVN
+1. Phạm vi áp dụng
+2. Công thức của QCVN 40:2011
+Cmax = C × Kq × Kf
+C: giá trị tối đa cho phép của thông số ô nhiễm theo cột A hoặc B của quy chuẩn.
+Kq: hệ số theo lưu lượng dòng chảy (sông, suối, kênh, rạch) hoặc dung tích (hồ, ao, đầm) của nguồn tiếp nhận.
+Kf: hệ số theo lưu lượng nguồn thải.
+Cột A áp dụng khi nguồn tiếp nhận dùng cho cấp nước sinh hoạt; cột B khi không dùng cho cấp nước sinh hoạt.
+3. Giá trị C của các thông số hệ thống theo dõi
+4. Hệ số Kq, Kf
+Ví dụ: nguồn thải F = 1.200 m³/ngày (Kf = 1,0), tiếp nhận vào sông Q ≤ 50 m³/s (Kq = 0,9), cột B, COD: Cmax = 150 × 0,9 × 1,0 = 135 mg/L.
+5. QCVN 14:2008/BTNMT (không dùng hệ số K): BOD5 30 mg/L (cột A) và 50 mg/L (cột B); TSS 50 và 100 mg/L; Amoni 5 và 10 mg/L; pH 5 – 9.
+6. Quy tắc phân loại trong hệ thống
+7. Cơ sở pháp lý liên quan: Luật Bảo vệ Môi trường 2020 và các Nghị định, Thông tư hướng dẫn thi hành; hai quy chuẩn nêu trên. Khi trích dẫn trong báo cáo, bạn nên ghi số hiệu, năm ban hành và cơ quan ban hành theo đúng văn bản gốc.
+Tuần | Thời gian | Nội dung theo kế hoạch | Trạng thái
+1 | 24/08 – 30/08 | Khảo sát hiện trạng quản lý xả thải TP.HCM; đăng ký GVHD và tên đề tài | Hoàn thành
+2 | 31/08 – 06/09 | Hoàn thiện và nộp đề cương; khởi tạo dự án VS Code, cài đặt Python, Node.js, PostgreSQL | Hoàn thành
+3 | 07/09 – 13/09 | Thu thập, chuẩn hóa dữ liệu địa lý nền và điểm xả thải 2020–2026, nạp vào PostGIS | Hoàn thành
+4 | 14/09 – 20/09 | Kịch bản Python gọi GEE API, lấy ảnh Sentinel-2, tính chỉ số nước mặt NDWI | Hoàn thành
+5 | 21/09 – 27/09 | Nghiên cứu khung pháp lý QCVN; phân tích hệ thống, vẽ UML và ERD PostGIS | Hoàn thành (đang rà soát)
+6 – 15 | 28/09 – 04/12 | Lập trình, kiểm thử, viết báo cáo, bảo vệ | Chưa bắt đầu
+Vấn đề | Mức độ | Hướng xử lý
+Dữ liệu điểm xả thải và quan trắc là dữ liệu mô phỏng, không kết nối trạm IoT thực tế | Trung bình | Chuẩn hóa tập mô phỏng theo thực tế cùng GVHD; nêu rõ trong phạm vi giới hạn của đề tài
+Xác định đúng hệ số Kq, Kf cho từng nguồn tiếp nhận và lưu lượng | Trung bình | Lập bảng tra cứu hệ số trong CSDL, kiểm thử bằng các ca mẫu trước khi viết module
+Chuyển đổi giữa WGS-84 (4326) và VN-2000 (5899) khi tính vùng đệm | Trung bình | Thực hiện phép chiếu trong PostGIS (ST_Transform) và kiểm tra kết quả bằng QGIS
+Quota và xác thực khi gọi Google Earth Engine | Thấp | Lưu sẵn kết quả NDWI đã tính để không phụ thuộc gọi lại nhiều lần
+Khối lượng lập trình lớn tập trung ở tuần 6 – 10 | Trung bình | Chia nhỏ theo từng endpoint, ưu tiên chức năng cốt lõi (CRUD, QCVN, ST_Buffer) trước các chức năng mở rộng
+Phụ lục | Sản phẩm | Tuần
+A | Ghi chú khảo sát hiện trạng | 1
+B | Kho mã nguồn và môi trường phát triển | 2
+C | CSDL PostGIS: lớp nền và lớp điểm xả thải | 3
+D | Kịch bản Python GEE và tập kết quả NDWI | 4
+E | Bộ sơ đồ UML, ERD PostGIS | 5
+F | Bảng đặc tả cấu trúc dữ liệu | 5
+G | Ghi chú tổng hợp QCVN | 5
+Khía cạnh | Hiện trạng ghi nhận | Hệ quả
+Lưu trữ hồ sơ | Hồ sơ giấy hoặc bảng tính rời rạc | Tra cứu lịch sử xả thải tốn thời gian
+Dữ liệu không gian | Thiếu bản đồ số tập trung gắn với thuộc tính | Khó xác định vị trí và phạm vi ảnh hưởng khi có sự cố
+Đối sánh quy chuẩn | Thực hiện thủ công theo QCVN | Chậm phát hiện chỉ số vượt ngưỡng, dễ sai sót khi áp hệ số Kq, Kf
+Phối hợp | Cán bộ thanh tra địa bàn và cấp quản lý Sở trao đổi qua nhiều kênh | Khó theo dõi vòng đời một phản ánh, sự cố
+Tiếp nhận phản ánh | Người dân chưa có kênh gửi vị trí GPS và ảnh hiện trường | Xả thải chui khó phát hiện kịp thời
+Thành phần | Phiên bản
+Hệ điều hành | Windows 11
+CSDL | PostgreSQL 15 + PostGIS 3.3
+Backend | Python 3.10+, FastAPI 0.100+, Uvicorn
+Frontend | Node.js 18+, React 18, Vite, Tailwind CSS
+Thư viện GIS | Leaflet 1.9 (react-leaflet), GeoPandas 0.13, Shapely 2.0
+Công cụ | VS Code, QGIS, Git, Postman, Swagger UI, Google Earth Engine
+Lớp | Bảng | Kiểu hình học | SRID | Nội dung
+Ranh giới hành chính | quan_huyen | MultiPolygon | 4326 | 22 quận/huyện/TP. Thủ Đức
+Sông rạch | song_rach | MultiLineString | 4326 | Kênh rạch nội thành, sông Sài Gòn – Đồng Nai
+Điểm xả thải | diem_xa_thai | Point | 4326 | Hơn 500 điểm xả thải 2020 – 2026
+Cột | Kiểu | Ý nghĩa
+diem_xa_id | INT | Khóa tới diem_xa_thai
+nam | INT | Năm (2020 – 2026)
+thang | INT | Tháng (1 – 12)
+ndwi_mean | FLOAT | NDWI trung bình trong vùng đệm 500 m
+so_anh | INT | Số ảnh Sentinel-2 dùng để tính trung vị
+Tên trường | Kiểu dữ liệu | Ràng buộc | Mô tả
+id | SERIAL | PK | Mã điểm xả thải
+ma_co_so | INT | FK → co_so_xa_thai.id | Cơ sở sở hữu điểm xả
+ten_diem_xa | VARCHAR(255) |  | Tên vị trí điểm xả thải
+luu_luong_thiet_ke | DOUBLE PRECISION |  | Lưu lượng xả thiết kế (m³/ngày)
+nguon_tiep_nhan | VARCHAR(255) |  | Sông, rạch tiếp nhận
+geom | GEOMETRY(Point, 4326) | GiST | Tọa độ WGS-84
+Tên trường | Kiểu dữ liệu | Ràng buộc | Mô tả
+id | SERIAL | PK | Mã mẫu quan trắc
+diem_xa_id | INT | FK → diem_xa_thai.id | Điểm xả được đo
+thoi_gian_do | TIMESTAMP |  | Thời điểm lấy mẫu
+ph | FLOAT |  | Chỉ số pH
+bod5 | FLOAT |  | BOD5 (mg/L)
+cod | FLOAT |  | COD (mg/L)
+tss | FLOAT |  | Tổng chất rắn lơ lửng (mg/L)
+nh4_plus | FLOAT |  | Amoni (mg/L)
+trang_thai_qcvn | VARCHAR(50) | DAT / CANH_BAO / VI_PHAM | Kết quả đối sánh QCVN
+Tên trường | Kiểu dữ liệu | Ràng buộc | Mô tả
+id | SERIAL | PK | Mã cơ sở
+ten_co_so | VARCHAR(255) | NOT NULL | Tên doanh nghiệp, cơ sở
+ma_so_thue | VARCHAR(20) |  | Mã số thuế
+loai_hinh_sx | VARCHAR(100) |  | Loại hình sản xuất
+giay_phep | VARCHAR(100) |  | Giấy phép môi trường
+cong_nghe_xu_ly | VARCHAR(255) |  | Công nghệ xử lý nước thải
+dia_chi | VARCHAR(255) |  | Địa chỉ hành chính
+quan_huyen_id | INT | FK → quan_huyen.id | Quận, huyện
+Bảng | Trường chính | Kiểu hình học
+quan_huyen | id, ma_quan, ten_quan, geom | MultiPolygon, 4326
+song_rach | id, ten, loai, geom | MultiLineString, 4326
+Bảng | Trường | Mô tả
+nguoi_dung | id, ten_dang_nhap, mat_khau_hash (Bcrypt), vai_tro (ROLE_ADMIN, ROLE_INSPECTOR, ROLE_CITIZEN) | Tài khoản và phân quyền
+phan_anh_cong_dong | id, nguoi_dung_id (FK), noi_dung, hinh_anh, trang_thai (tiếp nhận, phân công, xử lý, đóng), thoi_gian, geom (Point, 4326) | Phản ánh của người dân kèm GPS
+Tên trường | Kiểu dữ liệu | Ràng buộc
+diem_xa_id | INT | PK, FK → diem_xa_thai.id
+nam | INT | PK
+thang | INT | PK
+ndwi_mean | FLOAT | 
+so_anh | INT | 
+Quy chuẩn | Đối tượng | Dùng cho
+QCVN 40:2011/BTNMT | Nước thải công nghiệp | Cơ sở sản xuất, khu công nghiệp
+QCVN 14:2008/BTNMT | Nước thải sinh hoạt | Dịch vụ, tòa nhà thương mại, khu dân cư
+Thông số | Đơn vị | Cột A | Cột B
+pH | – | 6 – 9 | 5,5 – 9
+BOD5 (20°C) | mg/L | 30 | 50
+COD | mg/L | 75 | 150
+TSS | mg/L | 50 | 100
+Amoni (tính theo N) | mg/L | 5 | 10
+Hệ số | Điều kiện | Giá trị
+Kq (sông, lưu lượng Q m³/s) | Q ≤ 50 | 0,9
+ | 50 < Q ≤ 200 | 1,0
+ | 200 < Q ≤ 500 | 1,1
+ | Q > 500 | 1,2
+Kf (lưu lượng nguồn thải F m³/ngày) | F ≤ 50 | 1,2
+ | 50 < F ≤ 500 | 1,1
+ | 500 < F ≤ 5.000 | 1,0
+ | F > 5.000 | 0,9
+Trạng thái | Điều kiện | Màu marker
+DAT | Mọi thông số dưới ngưỡng cảnh báo | Xanh
+CANH_BAO | Có thông số từ ngưỡng cảnh báo (đề xuất 80% Cmax) đến Cmax; pH sát biên | Vàng
+VI_PHAM | Có thông số vượt Cmax, hoặc pH ngoài khoảng cho phép | Đỏ
+--- 148 paragraphs ---
+================================================================================
+FILE: 1250080128_Nguyễn Hồng Tuyết Nhi_DACN.docx
+================================================================================
+TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM
+KHOA CÔNG NGHỆ THÔNG TIN
+Nguyễn Hồng Tuyết Nhi
+ĐỀ CƯƠNG ĐỒ ÁN CHUYÊN NGÀNH
+TIN HỌC MÔI TRƯỜNG
+TP. Hồ Chí Minh, tháng          năm 2026
+TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM
+KHOA CÔNG NGHỆ THÔNG TIN
+XÂY DỰNG HỆ THỐNG WEB GIS QUẢN LÝ VÀ GIÁM SÁT
+CÁC ĐIỂM XẢ THẢI MÔI TRƯỜNG TRÊN ĐỊA BÀN
+TP. HỒ CHÍ MINH GIAI ĐOẠN 2020 – 2026
+Giảng viên hướng dẫn : Ths. Ngô Tân Khai
+Sinh viên thực hiện:    Nguyễn Hồng Tuyết Nhi
+Mã số sinh viên: 1250080128
+Lớp:   12_ĐH_THMT
+Khoá:    2023-2027
+TP. Hồ Chí Minh, tháng        năm 2026
+Mở đầu
+Cơ sở khoa học và tính thực tiễn của đề tài
+Thành phố Hồ Chí Minh là trung tâm kinh tế, dịch vụ và công nghiệp hàng đầu của cả nước, quy tụ hàng chục khu công nghiệp, khu chế xuất quy mô lớn (như Tân Thuận, Linh Trung, Tân Bình, Hiệp Phước...) cùng hàng nghìn cơ sở sản xuất, kinh doanh dịch vụ nằm xen kẽ trong các khu dân cư. Quá trình đô thị hóa và phát triển công nghiệp diễn ra mạnh mẽ đã phát sinh một lượng lớn nước thải, khí thải xả trực tiếp hoặc gián tiếp ra hệ thống sông Sài Gòn – Đồng Nai và mạng lưới kênh rạch nội thành.
+Giai đoạn 2020 – 2026 đánh dấu bước chuyển mình quan trọng trong công tác quản lý tài nguyên và môi trường với việc triển khai Luật Bảo vệ Môi trường 2020 cùng các Nghị định, Thông tư hướng dẫn thi hành. Tuy nhiên, công tác quản lý, giám sát các điểm xả thải hiện nay tại một số cơ quan chuyên trách vẫn gặp nhiều khó khăn do dữ liệu quản lý còn phân tán dưới dạng bảng tính rời rạc hoặc hồ sơ lưu trữ truyền thống. Điều này gây bất cập trong việc theo dõi vị trí không gian, tra cứu diễn biến chất lượng môi trường theo chuỗi thời gian (2020 – 2026), khoanh vùng bán kính ảnh hưởng nguy cơ ô nhiễm khi xảy ra sự cố và đưa ra cảnh báo kịp thời khi chỉ số ô nhiễm vượt Quy chuẩn kỹ thuật quốc gia (QCVN).
+Về cơ sở khoa học, Hệ thống Thông tin Địa lý trên nền tảng Web (Web GIS) kết hợp cơ sở dữ liệu không gian là công cụ tối ưu cho phép tích hợp, lưu trữ, truy vấn và trực quan hóa đồng thời dữ liệu thuộc tính (như tên doanh nghiệp, lưu lượng xả thải, chỉ số pH, BOD, COD, TSS...) và dữ liệu tọa độ không gian (Point, LineString, Polygon). Việc ứng dụng kiến trúc Web GIS phân tách hiện đại (React.js, FastAPI, PostgreSQL/PostGIS, Leaflet.js) giúp số hóa toàn bộ hệ thống điểm xả thải, tự động hóa quy trình đối sánh chỉ số xả thải với quy chuẩn môi trường, hỗ trợ cán bộ quản lý phân tích bán kính vùng ảnh hưởng ô nhiễm (Buffer Analysis) và cung cấp công cụ tra cứu thông tin môi trường minh bạch cho cộng đồng.
+Từ những cơ sở trên, đề tài “Xây dựng hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường trên địa bàn TP. Hồ Chí Minh giai đoạn 2020 – 2026” được triển khai nhằm vận dụng kiến thức Công nghệ thông tin và Tin học Môi trường để giải quyết bài toán thực tế trong quản lý tài nguyên và bảo vệ môi trường đô thị.
+Mục đích nghiên cứu
+Mục đích tổng quát của đề tài là nghiên cứu, thiết kế và phát triển một hệ thống Web GIS toàn diện hỗ trợ quản lý, tra cứu, giám sát và phân tích không gian các điểm xả 	thải môi trường trên địa bàn TP. Hồ Chí Minh trong giai đoạn 2020 – 2026. Đề tài hướng tới các mục tiêu cụ thể:
+Về kiến trúc và  công nghệ: Nghiên cứu và làm chủ mô hình Web GIS Client-Server phân tách độc lập. Xây dựng Backend bằng Python (FastAPI framework) kết hợp ORM xử lý dữ liệu không gian; thiết kế cơ sở dữ liệu không gian bằng PostgreSQL/PostGIS; xây dựng Frontend bằng React.js, Tailwind CSS và thư viện bản đồ tương tác Leaflet.js.
+Về nghiệp vụ môi trường: Quản lý tập trung hồ sơ các cơ sở xả thải, điểm xả thải và lưu vực tiếp nhận; lưu trữ và xử lý chuỗi dữ liệu quan trắc môi trường giai đoạn 2020 – 2026; tự động hóa việc kiểm tra, phát hiện và cảnh báo các chỉ số môi trường (pH, BOD5, COD, TSS, Amoni...) vượt ngưỡng Quy chuẩn Việt Nam (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT).
+Về phân tích không gian: Phát triển công cụ truy vấn không gian (Spatial Query), khoanh vùng bán kính ảnh hưởng nguy cơ ô nhiễm (Buffer Zone Analysis), xây dựng bản đồ mật độ ô nhiễm (Heatmap) và trích xuất báo cáo thống kê, biên lai kiểm tra, bản đồ chuyên đề định dạng PDF, Excel và GeoJSON.
+Đối tượng và phạm vi nghiên cứu
+Đối tượng nghiên cứu
+Quy trình nghiệp vụ quản lý, giám sát và kiểm tra các nguồn xả thải môi trường (nước thải công nghiệp, nước thải sinh hoạt). Kỹ thuật thiết kế và truy vấn cơ sở dữ liệu không gian PostgreSQL/PostGIS. Kiến trúc ứng dụng Web GIS phân tách (RESTful API, React.js, FastAPI, Leaflet.js). Các thuật toán xử lý dữ liệu không gian (Buffer Analysis, Spatial Query) và quy chuẩn kỹ thuật quốc gia về môi trường.
+Công nghệ sử dụng
+Frontend: React.js, Vite, Tailwind CSS, Leaflet.js (React-Leaflet), Axios, Chart.js.
+Backend: Python, FastAPI, GeoPandas, Shapely, PyJWT, Pydantic, Passlib, SQLAlchemy/GeoAlchemy2.
+Cơ sở dữ liệu: PostgreSQL tích hợp tiện ích mở rộng không gian PostGIS.
+Công cụ phát triển và  Xử lý dữ liệu:
+Visual Studio Code (VS Code): Trình biên tập mã nguồn (IDE) chính để phát triển Backend (FastAPI) và Frontend (React.js).
+Google Earth Engine (GEE): Nền tảng điện toán đám mây trích xuất và xử lý ảnh vệ tinh chuỗi thời gian (Sentinel-2) phân tích chỉ số nước mặt (NDWI, độ đục).
+QGIS và PostGIS: Biên tập, chuẩn hóa dữ liệu không gian dạng Vector (Point, Line, Polygon) và lưu trữ CSDL.
+Postman và Swagger UI: Kiểm thử dịch vụ RESTful API.
+Phân hệ dành cho Cộng đồng / Người dân (Public)
+Tra cứu bản đồ trực quan các điểm xả thải trên nền bản đồ số TP. Hồ Chí Minh. Xem thông số quan trắc môi trường, mức độ tuân thủ quy chuẩn của từng cơ sở. Tra cứu diễn biến lịch sử chất lượng xả thải giai đoạn 2020 – 2026. Gửi phản ánh/khiếu nại về sự cố ô nhiễm môi trường kèm tọa độ GPS vị trí và hình ảnh hiện trường.
+Phân hệ dành cho Cán bộ kiểm tra / Kỹ thuật viên
+Tiếp nhận, xác minh và xử lý phản ánh sự cố môi trường từ người dân. Cập nhật nhật ký kiểm tra thực địa, cập nhật kết quả đo đạc mẫu xả thải định kỳ hoặc đột xuất. Quản lý danh mục giấy phép xả thải, thời hạn hiệu lực của giấy phép. Nhận thông báo tự động khi các điểm xả thải có chỉ số quan trắc vượt ngưỡng QCVN cho phép.
+Phân hệ dành cho Quản trị viên / Lãnh đạo Sở TN và MT
+Quản lý danh mục cơ sở sản xuất, nguồn thải và danh mục điểm xả thải.
+Cấu hình bảng quy chuẩn môi trường QCVN linh hoạt theo từng ngành nghề xả thải.
+Phân quyền tài khoản theo vai trò (ROLE_ADMIN, ROLE_INSPECTOR, ROLE_CITIZEN).
+Theo dõi Dashboard tổng quan: biểu đồ thống kê xu hướng ô nhiễm 2020 – 2026, tỷ lệ điểm xả vi phạm, bản đồ mật độ phân bố nguồn thải.
+Thao tác khoanh vùng bán kính ảnh hưởng nguy cơ ô nhiễm (Buffer) xung quanh điểm sự cố.
+Trích xuất báo cáo thống kê dạng PDF, Excel và dữ liệu bản đồ không gian dạng GeoJSON/Shapefile.
+Phạm vi giới hạn
+Hệ thống tập trung quản lý không gian và dữ liệu thuộc tính của các điểm xả thải (trọng tâm là nước thải công nghiệp và sinh hoạt) trên địa bàn TP. Hồ Chí Minh trong mốc thời gian từ 2020 đến 2026.
+Dữ liệu vị trí không gian được biên tập và chuẩn hóa bằng QGIS kết hợp dữ liệu mô phỏng dựa trên thực tế; hệ thống không kết nối trực tiếp với phần cứng trạm quan trắc tự động IoT thực tế ngoài đời thực do rào cản truy cập hạ tầng bảo mật chuyên dụng.
+Phương pháp nghiên cứu
+Các phương pháp nghiên cứu lý thuyết
+Nghiên cứu tài liệu: Thu thập, tổng hợp các văn bản pháp luật, Luật Bảo vệ Môi trường 2020, các Quy chuẩn Kỹ thuật Quốc gia về môi trường (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT).
+Nghiên cứu công nghệ: Tìm hiểu chuẩn dữ liệu không gian OGC, kiến trúc Web GIS Client-Server, tài liệu kỹ thuật về Python, FastAPI, PostgreSQL/PostGIS, thư viện Leaflet.js và cơ chế bảo mật xác thực JWT.
+Phương pháp mô hình hóa: Sử dụng ngôn ngữ UML để thiết kế sơ đồ Use Case, Activity Diagram, Sequence Diagram, Class Diagram và thiết kế sơ đồ cơ sở dữ liệu không gian ERD.
+4.2 Các phương pháp thực nghiệm
+Thu thập, chuẩn hóa dữ liệu bản đồ nền bằng QGIS/PostGIS; tích hợp kịch bản Python trên VS Code để gọi Google Earth Engine (GEE API) lấy dữ liệu ảnh vệ tinh theo dõi chất lượng nước mặt giai đoạn 2020 – 2026.
+Triển khai lập trình hệ thống Web GIS bằng Visual Studio Code: xây dựng Backend RESTful API bằng Python FastAPI, kết nối cơ sở dữ liệu PostgreSQL/PostGIS, xây dựng Frontend bằng React.js và Leaflet.js.
+Kiểm thử chức năng và kiểm thử API bằng Postman/Swagger UI; kiểm thử liên thông các chức năng tương tác bản đồ không gian và trích xuất báo cáo trên trình duyệt Web.
+Thời gian thực hiện
+Từ ngày 24/08/2026 đến ngày 04/12/2026 (15 tuần theo kế hoạch đào tạo của Khoa Công nghệ Thông tin, Trường Đại học Tài nguyên và Môi trường TP.HCM).
+Kết quả dự kiến đạt được
+Về sản phẩm phần mềm
+Một hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường hoàn chỉnh, vận hành ổn định trên môi trường Web.
+Giao diện người dùng trực quan, responsive, hỗ trợ thao tác mượt mà với bản đồ số (phóng to, thu nhỏ, bật/tắt các lớp dữ liệu không gian, truy vấn thuộc tính điểm xả thải khi click trực tiếp trên bản đồ).
+Phân Tích Không Gian và Bản Đồ Chuyên Đề (Advanced Spatial Analytics)
+Phân tích vùng đệm ảnh hưởng (Buffer Zone Analysis): Tự động khoanh vùng bán kính ảnh hưởng (200m, 500m, 1km, 5km) bằng hàm PostGIS (ST_Buffer) xung quanh điểm xả thải khi xảy ra sự cố ô nhiễm để xác định danh sách các đối tượng chịu tác động.
+Bản đồ mật độ ô nhiễm (Heatmap Analysis): Trực quan hóa mật độ tập trung các điểm xả thải nguy cơ cao hoặc vi phạm bằng thuật toán Kernel Density Estimation (KDE).
+Phân tích chuỗi thời gian - không gian (Spatiotemporal Slider): Tích hợp thanh trượt thời gian (Time-series slider) cho phép người dùng xem lại diễn biến thay đổi vị trí, số lượng và chất lượng xả thải theo từng tháng/năm từ 2020 đến 2026.
+Xử Lý Dữ Liệu và Cảnh Báo Tự Động (Smart Alerts và Data Handling)
+Đối sánh Quy chuẩn Môi trường tự động (QCVN Auto-Checking): Tự động so sánh giá trị quan trắc với bảng quy chuẩn kỹ thuật quốc gia (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT) theo hệ số nguồn tiếp nhận.
+Hệ thống cảnh báo đa kênh: Tự động đổi màu biểu tượng Marker trên bản đồ (Xanh: Đạt, Vàng: Cảnh báo, Đỏ: Vi phạm) và gửi thông báo (In-app, Email) đến cán bộ quản lý khi phát hiện chỉ số vượt ngưỡng.
+Chuẩn hóa tọa độ địa lý tự động (Geocoding): Tự động chuyển đổi từ địa chỉ hành chính sang tọa độ GPS (WGS84/VN2000) khi khởi tạo hồ sơ doanh nghiệp.
+Nhập Xuất Dữ Liệu và Báo Cáo Thông Minh (Data I/O và Reporting)
+Quản lý dữ liệu quan trắc qua Excel: Nhập/xuất dữ liệu bảng thuộc tính và chuỗi thông số quan trắc môi trường qua tệp Excel/CSV.
+Trích xuất báo cáo và Chứng từ: Tự động tạo tệp PDF biên bản kiểm tra xả thải và báo cáo thống kê định kỳ có đính kèm ảnh chụp bản đồ không gian (Dynamic Map Snapshot) và mã QR truy xuất.
+Phân Hệ Tác Nghiệp và Tiếp Nhận Phản Ánh (Field Operations và Crowdsourcing)
+Giao diện Web Tác nghiệp: Giao diện Web tối ưu trên thiết bị di động cho phép cán bộ kiểm tra cập nhật trực tiếp nhật ký thực địa.
+Cổng phản ánh ô nhiễm từ cộng đồng (Citizen Crowdsourcing): Cho phép người dân tự động bắt vị trí GPS hiện tại, chụp ảnh hiện trường xả thải chui và gửi phản ánh lên hệ thống.
+Quy trình xử lý phản ánh (Incident Workflow Engine): Quản lý trạng thái xử lý phản ánh từ lúc tiếp nhận, phân công, cập nhật kết quả đến khi đóng hồ sơ.
+Trực Quan Hóa Quản Trị và Bảo Mật (Executive Dashboard và Security)
+Trung tâm điều hành thông minh (Admin Dashboard): Hiển thị các chỉ số KPI: Tổng lượng nước thải/ngày toàn thành phố, tỷ lệ tuân thủ QCVN, biểu đồ xu hướng ô nhiễm 2020 – 2026 và Top 10 điểm xả thải nguy cơ cao.
+Bộ lọc thuộc tính và Không gian kết hợp (Spatial Multi-Criteria Query): Cho phép truy vấn phức hợp (ví dụ: "Tìm điểm xả thải dệt nhuộm có lưu lượng > 1000 m³/ngày, cách sông Sài Gòn < 2km, có COD vượt ngưỡng trong quý 3/2025").
+Phân quyền và Lịch sử dữ liệu (RBAC và Audit Trail): Phân quyền thao tác theo vai trò (Cộng đồng, Cán bộ, Lãnh đạo) và tự động lưu vết lịch sử cập nhật dữ liệu.
+Về tính năng GIS và Quản lý môi trường
+Số hóa và quản lý tập trung cơ sở dữ liệu không gian đa lớp (Multi-layer Spatial GIS):
+Đồng bộ và hiển thị đa dạng các lớp dữ liệu không gian trên hệ tọa độ chuẩn VN-2000 (kinh tuyến trục TP.HCM 105°45', múi chiếu 3°) và WGS-84, bao gồm: ranh giới hành chính (Quận/Huyện, Phường/Xã), mạng lưới sông rạch nội thành và hệ thống sông Sài Gòn – Đồng Nai, lớp điểm xả thải (Point), đường ống dẫn xả thải (LineString) và vùng đệm bảo vệ nguồn nước (Polygon).
+Chuẩn hóa và lưu trữ toàn bộ hồ sơ thuộc tính chi tiết: thông tin pháp lý doanh nghiệp, mã số thuế, loại hình sản xuất, giấy phép môi trường, lưu lượng xả thải thiết kế vs. thực tế, công nghệ xử lý nước thải áp dụng và danh mục nguồn tiếp nhận.
+Tích hợp tính năng Geocoding và Reverse Geocoding giúp tự động định vị tọa độ địa lý dựa trên địa chỉ hành chính và ngược lại khi khởi tạo hồ sơ cơ sở xả thải mới.
+Giám sát môi trường thời gian thực và tự động hóa cảnh báo (Real-time Monitoring và Auto Alerting):
+Quản lý và trực quan hóa chuỗi dữ liệu quan trắc lịch sử giai đoạn 2020 – 2026, kết hợp mô phỏng luồng dữ liệu thời gian thực (Live Streaming) các thông số chất lượng nước thải: pH, BOD5, COD, TSS, Amoni (NH4)Tổng Cặn lơ lửng, Kim loại nặng và lưu lượng xả \frac{m^{3}}{\mathrm{\hbar }}
+Tự động hóa công cụ đối sánh chỉ số quan trắc với Quy chuẩn Kỹ thuật Quốc gia (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT), tự động tính toán hệ số vùng/lưu lượng (Kq, Kf) để xác định chính xác ngưỡng vi phạm cho từng cơ sở.
+Phân cấp cảnh báo trực quan bằng mã màu sinh động trên bản đồ tương tác (Xanh: Đạt chuẩn, Vàng: Ngưỡng cảnh báo nguy cơ, Đỏ: Vi phạm vượt QCVN); tự động kích hoạt thông báo đa kênh (In-app Notification, Email, Zalo/SMS) gửi tới cán bộ chuyên trách địa bàn ngay khi phát hiện chỉ số bất thường.
+Phân tích không gian chuyên sâu và mô phỏng diễn biến (Advanced Spatial Analytics):
+Phân tích vùng đệm ảnh hưởng (Buffer Zone Analysis): Thực thi các hàm không gian PostGIS (ST_Buffer, ST_DWithin) để thiết lập bán kính ảnh hưởng linh hoạt (100m, 500m, 1km, 5km) xung quanh điểm sự cố, tự động truy vấn và lập danh sách các đối tượng nhạy cảm nằm trong phạm vi đe dọa (trạm thu nước cấp sinh hoạt, khu dân cư, vùng nuôi trồng thủy sản).
+Bản đồ mật độ ô nhiễm (Heatmap Analysis): Trực quan hóa các "điểm nóng" (Hotspots) tập trung nhiều nguồn thải nguy cơ cao hoặc chuỗi vi phạm kéo dài bằng thuật toán Kernel Density Estimation (KDE).
+Phân tích lan truyền theo dòng chảy (Hydrological Network Tracking): Mô phỏng hướng dịch chuyển của chất ô nhiễm theo mạng lưới dòng chảy sông rạch TP.HCM
+(Upstream/Downstream Tracking) hỗ trợ việc khoanh vùng nguồn xả chui khi phát hiện ô nhiễm đoạn sông.
+Diễn tiến thời gian - không gian (Spatiotemporal Time-Slider): Tích hợp thanh trượt thời gian cho phép người quản lý tái hiện và so sánh diễn biến thay đổi mật độ xả thải và mức độ ô nhiễm theo từng tháng, quý, năm từ 2020 đến 2026.
+Truy vấn phức hợp và Hỗ trợ ra quyết định (Spatial Multi-Criteria Query và Spatial BI):
+Xây dựng bộ lọc không gian - thuộc tính kết hợp cho phép thực hiện các câu truy vấn đa điều kiện phức tạp (ví dụ: "Tìm tất cả cơ sở dệt nhuộm có lưu lượng > 1.000 /ngày, nằm trong bán kính 1km tính từ sông Sài Gòn, có thông số COD vi phạm trong Quý III/2025").
+Trung tâm điều hành thông minh (Executive Admin Dashboard) hiển thị trực quan các biểu đồ chỉ số KPI: Tổng lượng phát thải/ngày toàn thành phố, tỷ lệ tuân thủ quy chuẩn môi trường, biểu đồ xu hướng ô nhiễm 6 năm (2020 – 2026) và danh sách Top 10 đơn vị có nguy cơ rủi ro cao nhất.
+Tác nghiệp thực địa và Tiếp nhận phản ánh cộng đồng (Field Operations và Crowdsourcing):
+Cổng phản ánh môi trường dành cho người dân: Tự động bắt tọa độ GPS hiện tại trên thiết bị di động, cho phép chụp ảnh/quay video hiện trường xả thải chui và gửi phản ánh trực tuyến.
+Quy trình xử lý sự cố (Incident Workflow Engine): Theo dõi toàn bộ vòng đời phản ánh từ lúc tiếp nhận, phân công cán bộ kiểm tra thực địa, cập nhật kết quả xử lý đến khi đóng hồ sơ minh bạch.
+Hỗ trợ ứng dụng dạng Progressive Web App (PWA) phục vụ cán bộ thanh tra ghi nhận nhật ký kiểm tra và kết quả đo nhanh thực địa ngay cả khi không có kết nối Internet (Offline Mode) và tự động đồng bộ khi có mạng.
+Nhập/Xuất và Trao đổi dữ liệu chuẩn GIS (Data I/O và Interoperability):
+Nhập/xuất dữ liệu bảng thuộc tính và chỉ số quan trắc định kỳ qua tệp Excel/CSV linh hoạt theo biểu mẫu chuẩn.
+Trích xuất tự động báo cáo thống kê định kỳ, biên bản kiểm tra xả thải định dạng PDF có đính kèm ảnh chụp bản đồ không gian động (Dynamic Map Snapshot), mã QR Code xác thực và chữ ký số.
+Sản phẩm phần mềm ứng dụng
+Frontend Web GIS (React.js + Leaflet.js): Giao diện Web Responsive chuẩn (Desktop/Mobile) vận hành trực tuyến, bản đồ tương tác đa lớp (bật/tắt lớp dữ liệu, thu/phóng, đo khoảng cách/diện tích), Popup tra cứu thông tin và biểu đồ lịch sử xả thải trực quan.
+Backend RESTful API (Python + FastAPI): API hiệu năng cao, xác thực bảo mật JWT/RBAC, tích hợp thư viện GeoPandas/Shapely xử lý toán không gian và module tự động đối sánh QCVN.
+Cơ sở dữ liệu PostGIS (PostgreSQL): Lưu trữ tập trung dữ liệu không gian (GEOMETRY) và thuộc tính; tối ưu truy vấn bằng chỉ mục GiST; tự động lưu vết lịch sử chỉnh sửa (Audit Trail).
+Web App Tác nghiệp và Crowdsourcing: Ứng dụng Web chạy trực tiếp trên trình duyệt thiết bị di động, hỗ trợ cán bộ cập nhật nhật ký thực địa và cổng tiếp nhận phản ánh môi trường gắn thẻ vị trí GPS cho người dân.
+Smart Dashboard và Reporting Engine: Bảng điều khiển quản trị (Chart.js), tự động trích xuất báo cáo thống kê Excel và biên bản kiểm tra PDF (đính kèm mã QR và snapshot bản đồ).
+Sản phẩm tài liệu học thuật
+Báo cáo thuyết minh Đồ án chuyên ngành: Quyển báo cáo đồ án hoàn chỉnh (dạng .docx và .pdf) được biên soạn chuẩn theo quy định về cấu trúc, trình bày và định dạng tài liệu của Trường Đại học Tài nguyên và Môi trường TP.HCM.
+Nội dung
+LỜI MỞ ĐẦU
+Thành phố Hồ Chí Minh là trung tâm kinh tế, văn hóa và công nghiệp lớn nhất cả nước. Cùng với tốc độ đô thị hóa và phát triển công nghiệp nhanh chóng, lượng nước thải phát sinh từ các khu chế xuất, khu công nghiệp và cơ sở sản xuất kinh doanh dịch vụ đang gia tăng không ngừng, gây áp lực trực tiếp lên mạng lưới sông rạch và nguồn nước mặt vùng hạ lưu sông Sài Gòn – Đồng Nai. Giai đoạn 2020 – 2026 ghi nhận bước chuyển biến quan trọng trong công tác bảo vệ môi trường với việc đi vào cuộc sống của Luật Bảo vệ Môi trường 2020 cùng hệ thống Quy chuẩn Kỹ thuật Quốc gia (QCVN). Tuy nhiên, công tác quản lý các điểm xả thải tại nhiều cơ quan quản lý chuyên trách hiện nay vẫn gặp nhiều thách thức do dữ liệu còn phân tán dưới dạng tài liệu giấy hoặc tệp bảng tính rời rạc. Việc thiếu một công cụ quản lý không gian tập trung khiến công tác theo dõi vị trí, tra cứu lịch sử chất lượng xả thải và khoanh vùng nguy cơ ô nhiễm khi xảy ra sự cố còn gặp nhiều hạn chế.
+Trước thực trạng đó, việc ứng dụng công nghệ thông tin nói chung và Hệ thống Thông tin Địa lý trên nền tảng Web (Web GIS) nói riêng được xem là giải pháp then chốt. Web GIS cho phép tích hợp, lưu trữ, truy vấn và trực quan hóa đồng thời dữ liệu tọa độ không gian (Point, LineString) và các thông số thuộc tính môi trường (pH, BOD5, COD, TSS, Amoni...). Việc kết hợp các công nghệ hiện đại bao gồm thư viện bản đồ tương tác Leaflet.js, React.js trên giao diện người dùng, kết hợp với dịch vụ máy chủ Python FastAPI và cơ sở dữ liệu không gian PostgreSQL/PostGIS cho phép số hóa toàn bộ mạng lưới nguồn thải, tự động hóa quy trình đối sánh tiêu chuẩn môi trường và hỗ trợ ra quyết định nhanh chóng, chính xác.
+Từ lý do trên, đề tài “Xây dựng hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường trên địa bàn TP. Hồ Chí Minh giai đoạn 2020 – 2026” được thực hiện nhằm giải quyết các bài toán thực tiễn trong công tác quản lý tài nguyên và môi trường đô thị. Hệ thống hướng tới việc nâng cao hiệu quả giám sát của cơ quan chuyên trách thông qua các tính năng tiên tiến như: khoanh vùng đệm ảnh hưởng ô nhiễm (ST_Buffer), theo dõi chỉ số môi trường, phân cấp cảnh báo vi phạm QCVN tự động, lập bảng điều khiển quản trị (Dashboard) và cung cấp kênh tương tác giúp người dân gửi phản ánh hiện trường kèm vị trí
+GPS. Đồ án được cấu trúc thành 3 chương chính cùng phần Mở đầu, Kết luận và Danh mục tài liệu tham khảo:
+Chương 1. Tổng quan tài liệu: Trình bày tổng quan về công tác quản lý xả thải tại TP.HCM, hệ thống quy chuẩn môi trường QCVN, cơ sở lý thuyết Web GIS và các công nghệ phát triển hệ thống (React.js, FastAPI, PostgreSQL/PostGIS, Leaflet.js).
+Chương 2. Phương pháp thực hiện: Phân tích chi tiết yêu cầu hệ thống, quy trình nghiệp vụ giám sát xả thải, bộ sơ đồ thiết kế phần mềm UML, mô hình cơ sở dữ liệu không gian ERD và kiến trúc ứng dụng Web GIS.
+Chương 3. Cài đặt thực nghiệm: Mô tả chi tiết quá trình lập trình hệ thống, xây dựng cơ sở dữ liệu PostGIS, kết nối RESTful API, thiết kế giao diện bản đồ tương tác, thử nghiệm các tính năng phân tích không gian và đánh giá kết quả kiểm thử.
+CHƯƠNG 1: TỔNG QUAN
+Tổng quan về công tác quản lý xả thải môi trường tại TP. Hồ Chí Minh
+Thực trạng phát sinh nước thải và áp lực môi trường: TP. Hồ Chí Minh là trung tâm kinh tế – công nghiệp lớn nhất cả nước với hàng nghìn cơ sở sản xuất, khu chế xuất và khu công nghiệp đang hoạt động. Sự gia tăng nhanh chóng của các hoạt động kinh tế dẫn đến lưu lượng nước thải phát sinh liên tục tăng cao, đổ ra mạng lưới sông rạch nội thành và dòng chính sông Sài Gòn – Đồng Nai. Việc kiểm soát nguồn thải không chỉ dừng lại ở số lượng cơ sở mà còn ở tính đa dạng của các thông số ô nhiễm (pH, BOD5, COD, TSS, Amoni, kim loại nặng).
+Khung pháp lý và Quy chuẩn Kỹ thuật Quốc gia: Công tác quản lý xả thải hiện nay dựa trên Luật Bảo vệ Môi trường 2020 cùng các văn bản hướng dẫn thi hành. Các cơ sở xả thải bắt buộc phải tuân thủ ngưỡng quy định tại các Quy chuẩn Kỹ thuật Quốc gia:
+QCVN 40:2011/BTNMT: Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp, áp dụng quy định giá trị tối đa cho phép của các thông số ô nhiễm dựa trên hệ số dung tích nguồn tiếp nhận (Kq) và hệ số lưu lượng nguồn thải (Kf).
+QCVN 14:2008/BTNMT: Quy chuẩn kỹ thuật quốc gia về nước thải sinh hoạt, áp dụng cho các cơ sở dịch vụ, tòa nhà thương mại và khu dân cư.
+Thách thức trong công tác quản lý truyền thống: Phương thức quản lý lưu trữ hồ sơ bằng văn bản giấy hoặc tệp bảng tính rời rạc khiến việc tra cứu lịch sử xả thải tốn nhiều thời gian. Việc thiếu công cụ trực quan hóa vị trí địa lý làm hạn chế khả năng đánh giá phạm vi ảnh hưởng khi xảy ra sự cố ô nhiễm và gây khó khăn cho sự phối hợp giữa cán bộ thanh tra địa bàn và cấp quản lý Sở.
+Tổng quan về công nghệ Web GIS trong quản lý môi trường
+Khái niệm và kiến trúc Web GIS: Web GIS là sự kết hợp giữa công nghệ Hệ thông tin Địa lý (GIS) và nền tảng Web. Kiến trúc cơ bản gồm ba lớp chính:
+Lớp giao diện (Client Layer): Hiển thị bản đồ, tiếp nhận tương tác người dùng và gửi yêu cầu truy vấn đến máy chủ.
+Lớp ứng dụng (Server Layer): Tiếp nhận yêu cầu, thực thi các phép toán logic/không gian và trả về dữ liệu.
+Lớp dữ liệu (Database Layer): Lưu trữ tập trung dữ liệu thuộc tính và dữ liệu tọa độ không gian.
+Ưu điểm của Web GIS so với GIS truyền thống:
+Khả năng truy cập rộng rãi: Người dùng chỉ cần trình duyệt Web trên máy tính hoặc thiết bị di động, không cần cài đặt các phần mềm GIS thương mại phức tạp trên máy trạm (như ArcGIS Desktop, MapInfo).
+Cập nhật dữ liệu thời gian thực: Dữ liệu thuộc tính và tọa độ không gian được đồng bộ tập trung, giúp cán bộ quản lý truy xuất thông tin mới nhất tại mọi thời điểm.
+Tăng cường chia sẻ thông tin: Hỗ trợ phân quyền truy cập đa dạng cho lãnh đạo, cán bộ thực địa và tiếp nhận phản ánh trực tiếp từ cộng đồng.
+1.3 Tổng quan về các công nghệ sử dụng
+Cơ sở dữ liệu không gian PostgreSQL / PostGIS: PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở mạnh mẽ. Khi tích hợp tiện ích mở rộng PostGIS, hệ thống bổ sung khả năng lưu trữ các kiểu dữ liệu hình học không gian (Point, LineString, Polygon) và cung cấp hàng loạt hàm xử lý không gian chuẩn OGC như ST_Buffer (tạo vùng đệm), ST_DWithin
+(truy vấn bán kính) cùng chỉ mục không gian GiST giúp tối ưu hóa tốc độ truy vấn trên tập dữ liệu lớn.
+Phát triển Backend API với Python và FastAPI: FastAPI là một Web framework hiện đại cho Python, đạt hiệu năng cao nhờ hỗ trợ bất đồng bộ (Asynchronous). FastAPI giúp xây dựng các dịch vụ RESTful API chuẩn hóa, dễ dàng tích hợp các thư viện xử lý dữ liệu và không gian trong hệ sinh thái Python như GeoPandas, Shapely để thực hiện tự động hóa các bài toán tính toán QCVN và truy vấn địa lý.
+Phát triển Frontend bản đồ tương tác với React.js và Leaflet.js:
+React.js: Thư viện JavaScript mã nguồn mở giúp xây dựng giao diện người dùng theo dạng thành phần (Component-based), tối ưu hóa tốc độ phản hồi và trải nghiệm người dùng.
+Leaflet.js: Thư viện bản đồ tương tác nhẹ, tối ưu hiệu năng cho trình duyệt Web và di động, hỗ trợ hiển thị đa lớp bản đồ, tùy biến Marker, Popup tra cứu và vẽ các đối tượng không gian.
+Đánh giá các hệ thống liên quan và định hướng đề tài
+Đánh giá các ứng dụng hiện có: Nhiều phần mềm quản lý môi trường hiện nay mới dừng lại ở mức quản lý cơ sở dữ liệu thuộc tính dạng danh mục hoặc chỉ hiển thị vị trí đơn giản trên bản đồ tĩnh. Một số hệ thống GIS chuyên dụng chưa tối ưu giao diện trên thiết bị di động, thiếu công cụ tự động đối sánh chỉ số quan trắc với chuẩn QCVN động và chưa có giải pháp trích xuất báo cáo biên bản kiểm tra kèm snapshot bản đồ.
+Định hướng hoàn thiện của đề tài: Đề tài tập trung xây dựng một hệ thống Web GIS hoàn chỉnh trên địa bàn TP.HCM giai đoạn 2020 – 2026, kết hợp giữa quản lý không gian đa lớp, phân tích vùng đệm ảnh hưởng sự cố (ST_Buffer), tự động hóa cảnh báo vượt ngưỡng QCVN, trích xuất báo cáo PDF/Excel và cung cấp cổng tiếp nhận phản ánh ô nhiễm tích hợp tọa độ GPS dành cho người dân.
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ PHƯƠNG PHÁP THỰC HIỆN
+Quy trình nghiệp vụ và Phân tích yêu cầu hệ thống
+Quy trình nghiệp vụ quản lý và xử lý sự cố xả thải:
+Thu thập và cập nhật dữ liệu: Cán bộ quản lý cập nhật hồ sơ doanh nghiệp, vị trí điểm xả thải và định kỳ nhập dữ liệu quan trắc (pH, BOD5, COD, TSS, Amoni) vào hệ thống.
+Giám sát và kiểm tra QCVN: Hệ thống tự động tính toán, đối sánh nồng độ chất ô nhiễm thực tế với giá trị tối đa cho phép   theo quy chuẩn (QCVN 40:2011/BTNMT hoặc QCVN 14:2008/BTNMT).
+Phát hiện và Cảnh báo sự cố: Ngay khi phát hiện chỉ số vượt ngưỡng, hệ thống đổi trạng thái Marker trên bản đồ sang màu đỏ và gửi thông báo tự động (Email, In-app) đến cán bộ chuyên trách địa bàn.
+Phân tích vùng đệm và Tiếp nhận phản ánh: Khi xảy ra sự cố, cán bộ kích hoạt công cụ phân tích vùng đệm (ST_Buffer) để xác định bán kính ảnh hưởng. Đồng thời, hệ thống tiếp nhận phản ánh vi phạm từ người dân qua cổng thông tin cộng đồng để phân công cán bộ kiểm tra thực địa.
+Phân tích yêu cầu chức năng (Use Case):
+Nhóm chức năng Quản lý Bản đồ GIS: Cho phép bật/tắt các lớp dữ liệu không gian (ranh giới TP.HCM, sông rạch, điểm xả thải, đường ống), thu/phóng, đo khoảng cách, tra cứu thuộc tính khi click trực tiếp trên bản đồ.
+Nhóm chức năng Giám sát và Phân tích Không gian: Xem biểu đồ lịch sử xả thải 2020–2026, khoanh vùng đệm ảnh hưởng ô nhiễm (ST_Buffer), tua lại diễn tiến thời gian (Time-Slider) và truy vấn phức hợp đa điều kiện.
+Nhóm chức năng Tiếp nhận Phản ánh: Cho phép người dân gửi vị trí GPS hiện tại, tải ảnh hiện trường xả thải chui và theo dõi tiến độ xử lý.
+Nhóm chức năng Quản trị và Báo cáo: Quản lý người dùng và phân quyền RBAC, nhập/xuất dữ liệu bảng Excel, trích xuất biên bản kiểm tra định dạng PDF tích hợp mã QR và ảnh chụp bản đồ không gian.
+Phân tích yêu cầu phi chức năng:
+Hiệu năng: Thời gian phản hồi của các dịch vụ API truy vấn không gian ; bản đồ phản hồi mượt mà khi hiển thị hàng nghìn đối tượng điểm.
+Tương thích và An toàn: Giao diện chuẩn Responsive UI hoạt động trực tuyến mượt mà trên cả máy tính bàn và thiết bị di động; mã hóa mật khẩu bằng thuật toán Bcrypt và xác thực truy cập bằng JWT (JSON Web Token).
+2.2 Kiến trúc tổng thể và Thiết kế phần mềm
+Kiến trúc hệ thống 3 lớp (3-Tier Architecture):
+Lớp giao diện (Presentation Layer - Frontend): Xây dựng bằng React.js kết hợp thư viện Leaflet.js. Đảm nhận nhiệm vụ hiển thị giao diện bản đồ tương tác, các biểu đồ thống kê Chart.js và tiếp nhận thao tác từ người dùng.
+Lớp xử lý nghiệp vụ (Application Layer - Backend API): Xây dựng trên nền tảng Python FastAPI. Đảm nhận việc xử lý logic nghiệp vụ, đối sánh quy chuẩn QCVN, phân quyền bảo mật và sử dụng các thư viện GeoPandas/Shapely để chuẩn hóa dữ liệu không gian.
+Lớp dữ liệu (Database Layer): Hệ quản trị cơ sở dữ liệu PostgreSQL tích hợp tiện ích mở rộng PostGIS. Lưu trữ tập trung cả dữ liệu thuộc tính và dữ liệu tọa độ địa lý dưới dạng hình học (GEOMETRY).
+Thiết kế các sơ đồ UML chính:
+Sơ đồ Use Case
+Sơ đồ Activity
+Sơ đồ Sequence
+Sơ đồ Class
+Thiết kế cơ sở dữ liệu
+Kiến trúc hệ thống
+Thiết kế giao diện
+Thiết kế Cơ sở dữ liệu không gian PostGIS
+Mô hình quan hệ thực thể không gian (Spatial ERD): Cơ sở dữ liệu được thiết kế bao gồm các thực thể chính liên kết với nhau qua các khóa ngoại:
+co_so_xa_thai (1) <---> (N) diem_xa_thai
+diem_xa_thai (1) <---> (N) quan_trac_moi_truong
+quan_huyen (1) <---> (N) co_so_xa_thai
+nguoi_dung (1) <---> (N) phan_anh_cong_dong
+Cấu trúc chi tiết các bảng dữ liệu cốt lõi:
+Bảng diem_xa_thai (Lưu trữ vị trí không gian điểm xả):
+Bảng quan_trac_moi_truong (Lưu trữ chỉ số ô nhiễm):
+Phương pháp tính toán và Thuật toán xử lý không gian
+Thuật toán phân tích vùng đệm (ST_Buffer):
+Để xác định danh sách các đối tượng bị ảnh hưởng khi xảy ra sự cố tại một điểm xả thải có tọa độ , hệ thống thực thi câu lệnh SQL không gian sử dụng hệ tọa độ phẳng VN-2000 hoặc chuyển đổi đơn vị độ bán kính trên WGS-84:
+Thuật toán đối sánh Quy chuẩn Môi trường QCVN tự động
+Phương pháp Chuyển đổi tọa độ và Geocoding:
+Hệ thống sử dụng các thư viện địa lý để thực hiện chuyển đổi qua lại giữa hệ tọa độ quốc tế WGS-84 (EPSG:4326) dùng cho bản đồ Web và hệ tọa độ quốc gia VN-2000 TP.HCM (EPSG:5899 - kinh tuyến trục 105°45', múi chiếu 3°). Ngoài ra, dịch vụ Geocoding được tích hợp để tự động chuyển đổi chuỗi địa chỉ hành chính (Số nhà, đường, phường/xã, quận/huyện) thành tọa độ (Lat, Long) khi thêm mới hồ sơ cơ sở xả thải.
+CHƯƠNG 3. CÀI ĐẶT VÀ THỰC NGHIỆM
+Môi trường phát triển và Cấu hình hệ thống
+Hạ tầng phần cứng và phần mềm:
+Hệ điều hành máy chủ: Windows 11.
+Hệ quản trị CSDL: PostgreSQL 15 tích hợp tiện ích không gian PostGIS 3.3.
+Môi trường Backend: Python 3.10+, framework FastAPI 0.100+, Uvicorn ASGI Web Server.
+Môi trường Frontend: Node.js 18+, React.js 18, Vite build tool, Tailwind CSS.
+Thư viện GIS và Bản đồ: Leaflet.js 1.9, GeoPandas 0.13, Shapely 2.0.
+Công cụ kiểm thử và Đóng gói: Postman, Swagger UI, Git.
+Structure cấu trúc thư mục mã nguồn hệ thống:
+backend/: Mã nguồn máy chủ FastAPI (chứa các phân hệ api/, core/, models/, services/ xử lý toán không gian và xuất báo cáo PDF/Excel).
+frontend/: Mã nguồn giao diện React.js (chứa các thành phần components/Map/, components/Dashboard/, components/Reports/).
+database/: Các kịch bản SQL khởi tạo CSDL, nạp dữ liệu ranh giới hành chính TP.HCM và hàm PostGIS.
+Cài đặt Cơ sở dữ liệu không gian PostGIS
+3.2.1.Khởi tạo CSDL và kích hoạt mở rộng không gian
+3.2.2.Xây dựng bảng và chỉ mục không gian (Spatial Index)
+3.2.3.Nạp dữ liệu không gian nền TP. Hồ Chí Minh:
+Hệ thống nạp thành công các lớp dữ liệu nền không gian bao gồm: ranh giới 22 quận/huyện/TP. Thủ Đức, mạng lưới sông rạch nội thành và hệ thống sông Sài Gòn – Đồng Nai, lớp điểm xả thải (hơn 500 điểm xả thải cơ sở sản xuất giai đoạn 2020 – 2026) được chuẩn hóa về hệ tọa độ WGS-84 (SRID = 4326).
+Lập trình dịch vụ Backend API (FastAPI)
+3.3.1.Xây dựng RESTful API phân tích vùng đệm (ST_Buffer): Thực thi endpoint xử lý yêu cầu tính toán vùng đệm không gian khi xảy ra sự cố ô nhiễm:
+3.3.2.Module tự động đối sánh Quy chuẩn QCVN 40:2011/BTNMT: Mã nguồn tiếp nhận kết quả quan trắc, tự động tính toán Cmax = C x Kq x Kf và trả về kết quả phân loại
+3.3.3. Phân hệ trích xuất báo cáo PDF và Excel:
+Trích xuất Excel: Sử dụng thư viện pandas và openpyxl tạo báo cáo thống kê danh sách điểm xả, chuỗi số liệu quan trắc theo khoảng thời gian tùy chọn (2020 – 2026).
+Trích xuất biên bản PDF: Sử dụng thư viện ReportLab tự động tạo biên bản kiểm tra xả thải thực địa, tích hợp mã QR Code chứa liên kết xác thực hồ sơ và hình ảnh chụp nhanh bản đồ tĩnh (Dynamic Map Snapshot).
+Phát triển Giao diện Web GIS Tương tác (React.js + Leaflet)
+Bản đồ tương tác đa lớp và Phân loại màu Marker:
+Sử dụng react-leaflet hiển thị nền bản đồ OpenStreetMap/Google Satellite.
+Tự động thay đổi màu biểu tượng dựa trên thuộc tính trang_thai_qcvn trả về từ Backend:
+Màu xanh: Cơ sở xả thải đạt chuẩn QCVN.
+Màu vàng: Cơ sở có thông số ô nhiễm tiệm cận ngưỡng cảnh báo.
+Màu đỏ: Cơ sở vi phạm vượt chuẩn QCVN (kích hoạt hiệu ứng nhấp nháy thu hút sự chú ý).
+Thanh trượt diễn tiến thời gian (Spatiotemporal Slider):
+Thành phần giao diện cho phép chọn khoảng thời gian từ tháng 01/2020 đến tháng 12/2026. Khi kéo thanh trượt, bản đồ tự động gửi Request lọc chuỗi dữ liệu lịch sử và cập nhật ngay lập tức vị trí, mật độ ô nhiễm trên bản đồ.
+Cổng tiếp nhận phản ánh môi trường từ cộng đồng: Giao diện tối ưu hiển thị mượt mà trên trình duyệt di động cho phép người dân:
+Nhấn nút "Lấy vị trí hiện tại" để tự động bắt tọa độ GPS từ thiết bị.
+Tải lên hình ảnh/video hiện trường ô nhiễm.
+Nhập mô tả và gửi phản ánh trực tiếp về hệ thống xử lý.
+Kết quả kịch bản thử nghiệm và Đánh giá hệ thống
+Thử nghiệm kịch bản 1: Thao tác bản đồ và Truy vấn điểm xả thải:
+Thao tác: Người dùng mở giao diện Web, thực hiện bật/tắt lớp sông rạch TP.HCM, phóng to đến khu vực KCN Tân Bình và click trực tiếp vào điểm xả thải của Công ty X.
+Kết quả: Cửa sổ Popup hiển thị đầy đủ thông tin thuộc tính (Tên công ty, Mã số thuế, Nguồn tiếp nhận là Kênh Tham Lương, Lưu lượng 1.200 /ngày) và biểu đồ diễn biến COD 6 tháng gần nhất. Thời gian phản hồi <200 ms.
+Thử nghiệm kịch bản 2: Tự động phát hiện vi phạm QCVN và Cảnh báo:
+Thao tác: Nhập mẫu quan trắc mới cho Điểm xả D1  với thông số COD=180 mg/L (Cmax =120 mg/L).
+Kết quả: Hệ thống tự động chuyển trạng thái mẫu sang VI_PHAM, đổi Marker trên bản đồ sang màu đỏ, đồng thời phát thông báo cảnh báo In-app và tự động gửi Email đến cán bộ quản lý địa bàn.
+Thử nghiệm kịch bản 3: Phân tích vùng đệm sự cố ST_Buffer:
+Thao tác: Chọn điểm sự cố tràn dầu/hóa chất tại sông Sài Gòn, chọn bán kính R = 1.000m
+Kết quả: Bản đồ vẽ một vùng hình tròn Polygon bán kính 1.000m phủ lên khu vực ảnh hưởng, đồng thời hệ thống trích xuất danh sách gồm 01 Trạm thu nước thô cấp sinh hoạt và 02 khu vực nuôi trồng thủy sản nằm trong vùng đe dọa.
+Đánh giá tổng quan hệ thống:
+KẾT LUẬN VÀ KIẾN NGHỊ
+Kết luận về đề cương nghiên cứu
+Đề cương đồ án chuyên ngành “Xây dựng hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường trên địa bàn TP. Hồ Chí Minh giai đoạn 2020 – 2026” đã hoàn thành việc xác định khung lý thuyết, mục tiêu và phương pháp luận làm cơ sở triển khai sản phẩm thực tế. Nội dung đề cương đã làm rõ các vấn đề cốt lõi:
+Xác định cơ sở khoa học và thực tiễn: Khảo sát đầy đủ hiện trạng quản lý xả thải tại TP.HCM, quy trình đối sánh QCVN (40:2011/BTNMT, 14:2008/BTNMT) và tính khả thi khi ứng dụng công nghệ Web GIS trong quản lý tài nguyên môi trường.
+Lựa chọn giải pháp công nghệ phù hợp: Lựa chọn mô hình kiến trúc 3 lớp vận hành trên hệ điều hành Windows, bao gồm Cơ sở dữ liệu PostgreSQL/PostGIS, máy chủ dịch vụ RESTful API bằng Python FastAPI và giao diện bản đồ tương tác React.js kết hợp Leaflet.js.
+Xây dựng lộ trình thực hiện rõ ràng: Phân chia chi tiết các mốc tiến độ trong 15 tuần từ khâu thiết kế CSDL, lập trình Backend/Frontend, đến kiểm thử kịch bản nghiệp vụ thực tế.
+Dự kiến đóng góp của đề tài khi hoàn thành
+Khi được triển khai theo đúng định hướng của đề cương, sản phẩm đồ án dự kiến mang lại các giá trị thực tiễn:
+Chuẩn hóa cơ sở dữ liệu:
+Lưu trữ và quản lý tập trung cơ sở dữ liệu không gian gồm ranh giới hành chính, mạng lưới sông rạch và tập dữ liệu mô phỏng chuẩn hóa của hơn 500 điểm xả thải trên địa bàn TP.HCM giai đoạn 2020 – 2026
+Tự động hóa nghiệp vụ: Tính toán chính xác ngưỡng Cmax}, tự động phân cấp cảnh báo vi phạm QCVN và hỗ trợ trích xuất báo cáo Excel/PDF đính kèm mã QR và snapshot bản đồ.
+Hỗ trợ ra quyết định: Cung cấp công cụ phân tích vùng đệm ảnh hưởng ô nhiễm (ST_Buffer), theo dõi diễn biến qua thanh trượt thời gian (Time-Slider) và cổng tiếp nhận phản ánh môi trường từ người dân qua vị trí GPS.
+Kiến nghị đề xuất
+Kiên trì bám sát lộ trình 12 tuần đã đề ra trong đề cương để đảm bảo tiến độ nghiệm thu đồ án.
+Phối hợp chặt chẽ với giảng viên hướng dẫn để chuẩn hóa tập dữ liệu quan trắc mẫu giai đoạn 2020 – 2026, đảm bảo tính chính xác cho các thuật toán truy vấn không gian PostGIS.
+Định hướng kết nối hệ thống với luồng dữ liệu IoT quan trắc tự động và tích hợp mô hình dự báo AI trong các giai đoạn phát triển nâng cấp sau này.
+DỰ KIẾN KẾ HOẠCH THỰC HIỆN
+TÀI LIỆU THAM KHẢO
+Bộ Tài nguyên và Môi trường (2011). Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp (QCVN 40:2011/BTNMT). Hà Nội.
+PGS.TS. Đỗ Văn Nhơn (2020). Giáo trình Phân tích và Thiết kế Hệ thống Thông tin. Nhà xuất bản Khoa học và Kỹ thuật.
+Bộ Tài nguyên và Môi trường (2011), QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
+Bộ Tài nguyên và Môi trường (2008), QCVN 14:2008/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải sinh hoạt.
+ThS. Ngô Hồng Sơn (2022). Lập trình Web với Python và Django. Nhà xuất bản Thông tin và Truyền thông.
+TS. Lê Minh Hoàng (2021). Cơ sở dữ liệu quan hệ và Hệ quản trị PostgreSQL/PostGIS. Nhà xuất bản Đại học Quốc gia TP. Hồ Chí Minh.
+Open Geospatial Consortium (OGC) (2023). Web Map Service (WMS) and Simple Features Specification for SQL Standard Documentation.
+Django Software Foundation (2024). GeoDjango Documentation - Geographic Web Framework with Python.
+Leaflet Open Source Community (2024). Leaflet - An Open-Source JavaScript Library for Interactive Maps.
+FastAPI Documentation (2026), High performance Python Web Framework.
+CÁC CƠ QUAN, ĐƠN VỊ CẦN LIÊN HỆ
+Khoa Công nghệ Thông tin – Trường Đại Học Tài Nguyên Và Môi Trường TP Hồ Chí Minh, 236B Lê Văn Sỹ, Phường Tân Sơn Hòa, TP. Hồ Chí Minh.
+GIẢNG VIÊN HƯỚNG DẪN	NGƯỜI LẬP ĐỀ CƯƠNG
+(ký và ghi rõ họ tên)
+TRƯỞNG BỘ MÔN
+Tên trường | Kiểu dữ liệu | Mô tả
+id | SERIAL (PK) | Mã định danh điểm xả thải
+ma_co_so | INT (FK) | Khóa ngoại liên kết bảng cơ sở
+ten_diem_xa | VARCHAR(255) | Tên vị trí điểm xả thải
+luu_luong_thiet_ke | DOUBLE PRECISION | Lưu lượng xả thải thiết kế (khối/ngày)
+nguon_tiep_nhan | VARCHAR(255) | Tên sông/rạch tiếp nhận nước thải
+geom | GEOMETRY(Point, 4326) | Tọa độ địa lý điểm xả thải (WGS-84)
+Tên trường | Kiểu dữ liệu | Mô tả
+id | SERIAL (PK) | Mã định danh mẫu quan trắc
+diem_xa_id | INT (FK) | Khóa ngoại liên kết điểm xả
+thoi_gian_do | TIMESTAMP | Thời điểm lấy mẫu quan trắc
+ph | FLOAT | Chỉ số pH
+bod5 | FLOAT | Nồng độ (mg/L)
+cod | FLOAT | Nồng độ  (mg/L)
+tss | FLOAT | Tổng chất rắn lơ lửng  (mg/L)
+nh4_plus | FLOAT | Nồng độ Amoni  (mg/L)
+trang_thai_qcvn | VARCHAR(50) | Kết quả: DAT, CANH_BAO, VI_PHAM
+Thời gian | Nội dung | Địa điểm thực hiện
+Tuần 1 | Khảo sát hiện trạng quản lý xả thải TP.HCM và đăng ký GVHD và tên đề tài | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 2 | Hoàn thiện và nộp đề cương cho Khoa . Khởi tạo dự án trên VS Code, cài đặt môi trường Python, Node.js và PostgreSQL. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 3 | Thu thập, chuẩn hóa dữ liệu địa lý nền TP.HCM (ranh giới, sông rạch) và điểm xả thải (2020–2026) nạp vào PostGIS. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 4 | Viết kịch bản Python trên VS Code gọi GEE API (earthengine-api) để lấy ảnh vệ tinh Sentinel-2 tính chỉ số nước mặt (NDWI). | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 5 | Nghiên cứu khung pháp lý QCVN (40:2011, 14:2008). Phân tích hệ thống: vẽ sơ đồ UML (Use Case, Sequence, Class) và ERD PostGIS. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 6 | Lập trình hàm PostGIS phân tích vùng đệm (ST_Buffer) và xây dựng công thức tự động hóa QCVN (Cmax = C x Kq x Kf). | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 7 | Trên VS Code: Lập trình Backend FastAPI, kết nối CSDL PostGIS, xây dựng API xác thực JWT/RBAC và CRUD điểm xả thải. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 8 | Lập trình Endpoint Backend đối sánh quy chuẩn QCVN tự động và module trích xuất báo cáo Excel/PDF (ReportLab) tích hợp QR Code. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 9 | Khởi tạo dự án Frontend (React.js + Leaflet.js + Tailwind CSS); tích hợp bản đồ tương tác, hiển thị các lớp dữ liệu nền và Popup thuộc tính. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 10 | Lập trình phân loại màu Marker (Màu xanh/Vàng/Đỏ), thanh trượt thời gian (Time-Slider 2020–2026) và Admin Dashboard (Chart.js).Lập trình Cổng tiếp nhận phản ánh môi trường từ người dân (gắn tọa độ GPS) và kết nối đồng bộ Frontend với RESTful API Backend. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 11 | Thử nghiệm 3 kịch bản thực tế (Kiểm tra QCVN, phân tích vùng đệm ST_Buffer, phản ánh hiện trường); đo lường hiệu năng và sửa lỗi. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 12 | Viết báo cáo đồ án: Lời mở đầu, Chương 1 (Tổng quan) và Chương 2 (Phương pháp thực hiện) và viết Chương 3 (Cài đặt thực nghiệm và Kết quả), Kết luận; rà soát và hoàn thiện toàn bộ bản báo cáo. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 13 | Xin nhận xét của GVHD, chỉnh sửa lần cuối, chuẩn bị đồ án và luyện tập bảo vệ trước hội đồng. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 14 | Hội đồng báo cáo Đồ án chuyên ngành (theo lịch Khoa) | Khoa Công nghệ Thông tin
+Tuần 15 | Sửa chữa và bổ sung theo góp ý của Hội đồng. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+--- 280 paragraphs ---
+================================================================================
+FILE: 1250080128_Nguyễn Hồng Tuyết Nhi_DACN (1).docx
+================================================================================
+TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM
+KHOA: CÔNG NGHỆ THÔNG TIN
+Nguyễn Hồng Tuyết Nhi
+ĐỀ CƯƠNG ĐỒ ÁN CHUYÊN NGÀNH
+TIN HỌC MÔI TRƯỜNG
+TP. Hồ Chí Minh, tháng     năm 2026
+TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM
+KHOA: CÔNG NGHỆ THÔNG TIN
+XÂY DỰNG HỆ THỐNG WEB GIS QUẢN LÝ VÀ GIÁM SÁT
+CÁC ĐIỂM XẢ THẢI MÔI TRƯỜNG TRÊN ĐỊA BÀN
+TP. HỒ CHÍ MINH GIAI ĐOẠN 2020 – 2026
+Giảng viên hướng dẫn : Ths. Ngô Tân Khai
+Sinh viên thực hiện:    Nguyễn Hồng Tuyết Nhi
+Mã số sinh viên: 1250080128
+Lớp:   12_ĐH_THMT
+Khoá:    2023-2027
+TP. Hồ Chí Minh, tháng     năm 2026
+Mở đầu
+Cơ sở khoa học và tính thực tiễn của đề tài
+Thành phố Hồ Chí Minh là trung tâm kinh tế, dịch vụ và công nghiệp hàng đầu của cả nước, quy tụ hàng chục khu công nghiệp, khu chế xuất quy mô lớn (như Tân Thuận, Linh Trung, Tân Bình, Hiệp Phước...) cùng hàng nghìn cơ sở sản xuất, kinh doanh dịch vụ nằm xen kẽ trong các khu dân cư. Quá trình đô thị hóa và phát triển công nghiệp diễn ra mạnh mẽ đã phát sinh một lượng lớn nước thải, khí thải xả trực tiếp hoặc gián tiếp ra hệ thống sông Sài Gòn – Đồng Nai và mạng lưới kênh rạch nội thành.
+Giai đoạn 2020 – 2026 đánh dấu bước chuyển mình quan trọng trong công tác quản lý tài nguyên và môi trường với việc triển khai Luật Bảo vệ Môi trường 2020 cùng các Nghị định, Thông tư hướng dẫn thi hành. Tuy nhiên, công tác quản lý, giám sát các điểm xả thải hiện nay tại một số cơ quan chuyên trách vẫn gặp nhiều khó khăn do dữ liệu quản lý còn phân tán dưới dạng bảng tính rời rạc hoặc hồ sơ lưu trữ truyền thống. Điều này gây bất cập trong việc theo dõi vị trí không gian, tra cứu diễn biến chất lượng môi trường theo chuỗi thời gian (2020 – 2026), khoanh vùng bán kính ảnh hưởng nguy cơ ô nhiễm khi xảy ra sự cố và đưa ra cảnh báo kịp thời khi chỉ số ô nhiễm vượt Quy chuẩn kỹ thuật quốc gia (QCVN).
+Về cơ sở khoa học, Hệ thống Thông tin Địa lý trên nền tảng Web (Web GIS) kết hợp cơ sở dữ liệu không gian là công cụ tối ưu cho phép tích hợp, lưu trữ, truy vấn và trực quan hóa đồng thời dữ liệu thuộc tính (như tên doanh nghiệp, lưu lượng xả thải, chỉ số pH, BOD, COD, TSS...) và dữ liệu tọa độ không gian (Point, LineString, Polygon). Việc ứng dụng kiến trúc Web GIS phân tách hiện đại (React.js, FastAPI, PostgreSQL/PostGIS, Leaflet.js) giúp số hóa toàn bộ hệ thống điểm xả thải, tự động hóa quy trình đối sánh chỉ số xả thải với quy chuẩn môi trường, hỗ trợ cán bộ quản lý phân tích bán kính vùng ảnh hưởng ô nhiễm (Buffer Analysis) và cung cấp công cụ tra cứu thông tin môi trường minh bạch cho cộng đồng.
+Từ những cơ sở trên, đề tài “Xây dựng hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường trên địa bàn TP. Hồ Chí Minh giai đoạn 2020 – 2026” được triển khai nhằm vận dụng kiến thức Công nghệ thông tin và Tin học Môi trường để giải quyết bài toán thực tế trong quản lý tài nguyên và bảo vệ môi trường đô thị.
+Mục đích nghiên cứu
+Mục đích tổng quát của đề tài là nghiên cứu, thiết kế và phát triển một hệ thống Web GIS toàn diện hỗ trợ quản lý, tra cứu, giám sát và phân tích không gian các điểm xả 	thải môi trường trên địa bàn TP. Hồ Chí Minh trong giai đoạn 2020 – 2026. Đề tài hướng tới các mục tiêu cụ thể:
+Về kiến trúc và  công nghệ: Nghiên cứu và làm chủ mô hình Web GIS Client-Server phân tách độc lập. Xây dựng Backend bằng Python (FastAPI framework) kết hợp ORM xử lý dữ liệu không gian; thiết kế cơ sở dữ liệu không gian bằng PostgreSQL/PostGIS; xây dựng Frontend bằng React.js, Tailwind CSS và thư viện bản đồ tương tác Leaflet.js.
+Về nghiệp vụ môi trường: Quản lý tập trung hồ sơ các cơ sở xả thải, điểm xả thải và lưu vực tiếp nhận; lưu trữ và xử lý chuỗi dữ liệu quan trắc môi trường giai đoạn 2020 – 2026; tự động hóa việc kiểm tra, phát hiện và cảnh báo các chỉ số môi trường (pH, BOD5, COD, TSS, Amoni...) vượt ngưỡng Quy chuẩn Việt Nam (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT).
+Về phân tích không gian: Phát triển công cụ truy vấn không gian (Spatial Query), khoanh vùng bán kính ảnh hưởng nguy cơ ô nhiễm (Buffer Zone Analysis), xây dựng bản đồ mật độ ô nhiễm (Heatmap) và trích xuất báo cáo thống kê, biên lai kiểm tra, bản đồ chuyên đề định dạng PDF, Excel và GeoJSON.
+Đối tượng và phạm vi nghiên cứu
+Đối tượng nghiên cứu
+Quy trình nghiệp vụ quản lý, giám sát và kiểm tra các nguồn xả thải môi trường (nước thải công nghiệp, nước thải sinh hoạt). Kỹ thuật thiết kế và truy vấn cơ sở dữ liệu không gian PostgreSQL/PostGIS. Kiến trúc ứng dụng Web GIS phân tách (RESTful API, React.js, FastAPI, Leaflet.js). Các thuật toán xử lý dữ liệu không gian (Buffer Analysis, Spatial Query) và quy chuẩn kỹ thuật quốc gia về môi trường.
+Công nghệ sử dụng
+Frontend: React.js, Vite, Tailwind CSS, Leaflet.js (React-Leaflet), Axios, Chart.js.
+Backend: Python, FastAPI, GeoPandas, Shapely, PyJWT, Pydantic, Passlib, SQLAlchemy/GeoAlchemy2.
+Cơ sở dữ liệu: PostgreSQL tích hợp tiện ích mở rộng không gian PostGIS.
+Công cụ phát triển và  Xử lý dữ liệu:
+Visual Studio Code (VS Code): Trình biên tập mã nguồn (IDE) chính để phát triển Backend (FastAPI) và Frontend (React.js).
+Google Earth Engine (GEE): Nền tảng điện toán đám mây trích xuất và xử lý ảnh vệ tinh chuỗi thời gian (Sentinel-2) phân tích chỉ số nước mặt (NDWI, độ đục).
+QGIS và PostGIS: Biên tập, chuẩn hóa dữ liệu không gian dạng Vector (Point, Line, Polygon) và lưu trữ CSDL.
+Postman và Swagger UI: Kiểm thử dịch vụ RESTful API.
+Phân hệ dành cho Cộng đồng / Người dân (Public)
+Tra cứu bản đồ trực quan các điểm xả thải trên nền bản đồ số TP. Hồ Chí Minh. Xem thông số quan trắc môi trường, mức độ tuân thủ quy chuẩn của từng cơ sở. Tra cứu diễn biến lịch sử chất lượng xả thải giai đoạn 2020 – 2026. Gửi phản ánh/khiếu nại về sự cố ô nhiễm môi trường kèm tọa độ GPS vị trí và hình ảnh hiện trường.
+Phân hệ dành cho Cán bộ kiểm tra / Kỹ thuật viên
+Tiếp nhận, xác minh và xử lý phản ánh sự cố môi trường từ người dân. Cập nhật nhật ký kiểm tra thực địa, cập nhật kết quả đo đạc mẫu xả thải định kỳ hoặc đột xuất. Quản lý danh mục giấy phép xả thải, thời hạn hiệu lực của giấy phép. Nhận thông báo tự động khi các điểm xả thải có chỉ số quan trắc vượt ngưỡng QCVN cho phép.
+Phân hệ dành cho Quản trị viên / Lãnh đạo Sở TN và MT
+Quản lý danh mục cơ sở sản xuất, nguồn thải và danh mục điểm xả thải.
+Cấu hình bảng quy chuẩn môi trường QCVN linh hoạt theo từng ngành nghề xả thải.
+Phân quyền tài khoản theo vai trò (ROLE_ADMIN, ROLE_INSPECTOR, ROLE_CITIZEN).
+Theo dõi Dashboard tổng quan: biểu đồ thống kê xu hướng ô nhiễm 2020 – 2026, tỷ lệ điểm xả vi phạm, bản đồ mật độ phân bố nguồn thải.
+Thao tác khoanh vùng bán kính ảnh hưởng nguy cơ ô nhiễm (Buffer) xung quanh điểm sự cố.
+Trích xuất báo cáo thống kê dạng PDF, Excel và dữ liệu bản đồ không gian dạng GeoJSON/Shapefile.
+Phạm vi giới hạn
+Hệ thống tập trung quản lý không gian và dữ liệu thuộc tính của các điểm xả thải (trọng tâm là nước thải công nghiệp và sinh hoạt) trên địa bàn TP. Hồ Chí Minh trong mốc thời gian từ 2020 đến 2026.
+Dữ liệu vị trí không gian được biên tập và chuẩn hóa bằng QGIS kết hợp dữ liệu mô phỏng dựa trên thực tế; hệ thống không kết nối trực tiếp với phần cứng trạm quan trắc tự động IoT thực tế ngoài đời thực do rào cản truy cập hạ tầng bảo mật chuyên dụng.
+Phương pháp nghiên cứu
+Các phương pháp nghiên cứu lý thuyết
+Nghiên cứu tài liệu: Thu thập, tổng hợp các văn bản pháp luật, Luật Bảo vệ Môi trường 2020, các Quy chuẩn Kỹ thuật Quốc gia về môi trường (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT).
+Nghiên cứu công nghệ: Tìm hiểu chuẩn dữ liệu không gian OGC, kiến trúc Web GIS Client-Server, tài liệu kỹ thuật về Python, FastAPI, PostgreSQL/PostGIS, thư viện Leaflet.js và cơ chế bảo mật xác thực JWT.
+Phương pháp mô hình hóa: Sử dụng ngôn ngữ UML để thiết kế sơ đồ Use Case, Activity Diagram, Sequence Diagram, Class Diagram và thiết kế sơ đồ cơ sở dữ liệu không gian ERD.
+4.2 Các phương pháp thực nghiệm
+Thu thập, chuẩn hóa dữ liệu bản đồ nền bằng QGIS/PostGIS; tích hợp kịch bản Python trên VS Code để gọi Google Earth Engine (GEE API) lấy dữ liệu ảnh vệ tinh theo dõi chất lượng nước mặt giai đoạn 2020 – 2026.
+Triển khai lập trình hệ thống Web GIS bằng Visual Studio Code: xây dựng Backend RESTful API bằng Python FastAPI, kết nối cơ sở dữ liệu PostgreSQL/PostGIS, xây dựng Frontend bằng React.js và Leaflet.js.
+Kiểm thử chức năng và kiểm thử API bằng Postman/Swagger UI; kiểm thử liên thông các chức năng tương tác bản đồ không gian và trích xuất báo cáo trên trình duyệt Web.
+Thời gian thực hiện
+Từ ngày 24/08/2026 đến ngày 04/12/2026 (15 tuần theo kế hoạch đào tạo của Khoa Công nghệ Thông tin, Trường Đại học Tài nguyên và Môi trường TP.HCM).
+Kết quả dự kiến đạt được
+Về sản phẩm phần mềm
+Một hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường hoàn chỉnh, vận hành ổn định trên môi trường Web.
+Giao diện người dùng trực quan, responsive, hỗ trợ thao tác mượt mà với bản đồ số (phóng to, thu nhỏ, bật/tắt các lớp dữ liệu không gian, truy vấn thuộc tính điểm xả thải khi click trực tiếp trên bản đồ).
+Phân Tích Không Gian và Bản Đồ Chuyên Đề (Advanced Spatial Analytics)
+Phân tích vùng đệm ảnh hưởng (Buffer Zone Analysis): Tự động khoanh vùng bán kính ảnh hưởng (200m, 500m, 1km, 5km) bằng hàm PostGIS (ST_Buffer) xung quanh điểm xả thải khi xảy ra sự cố ô nhiễm để xác định danh sách các đối tượng chịu tác động.
+Bản đồ mật độ ô nhiễm (Heatmap Analysis): Trực quan hóa mật độ tập trung các điểm xả thải nguy cơ cao hoặc vi phạm bằng thuật toán Kernel Density Estimation (KDE).
+Phân tích chuỗi thời gian - không gian (Spatiotemporal Slider): Tích hợp thanh trượt thời gian (Time-series slider) cho phép người dùng xem lại diễn biến thay đổi vị trí, số lượng và chất lượng xả thải theo từng tháng/năm từ 2020 đến 2026.
+Xử Lý Dữ Liệu và Cảnh Báo Tự Động (Smart Alerts và Data Handling)
+Đối sánh Quy chuẩn Môi trường tự động (QCVN Auto-Checking): Tự động so sánh giá trị quan trắc với bảng quy chuẩn kỹ thuật quốc gia (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT) theo hệ số nguồn tiếp nhận.
+Hệ thống cảnh báo đa kênh: Tự động đổi màu biểu tượng Marker trên bản đồ (Xanh: Đạt, Vàng: Cảnh báo, Đỏ: Vi phạm) và gửi thông báo (In-app, Email) đến cán bộ quản lý khi phát hiện chỉ số vượt ngưỡng.
+Chuẩn hóa tọa độ địa lý tự động (Geocoding): Tự động chuyển đổi từ địa chỉ hành chính sang tọa độ GPS (WGS84/VN2000) khi khởi tạo hồ sơ doanh nghiệp.
+Nhập Xuất Dữ Liệu và Báo Cáo Thông Minh (Data I/O và Reporting)
+Quản lý dữ liệu quan trắc qua Excel: Nhập/xuất dữ liệu bảng thuộc tính và chuỗi thông số quan trắc môi trường qua tệp Excel/CSV.
+Trích xuất báo cáo và Chứng từ: Tự động tạo tệp PDF biên bản kiểm tra xả thải và báo cáo thống kê định kỳ có đính kèm ảnh chụp bản đồ không gian (Dynamic Map Snapshot) và mã QR truy xuất.
+Phân Hệ Tác Nghiệp và Tiếp Nhận Phản Ánh (Field Operations và Crowdsourcing)
+Giao diện Web Tác nghiệp: Giao diện Web tối ưu trên thiết bị di động cho phép cán bộ kiểm tra cập nhật trực tiếp nhật ký thực địa.
+Cổng phản ánh ô nhiễm từ cộng đồng (Citizen Crowdsourcing): Cho phép người dân tự động bắt vị trí GPS hiện tại, chụp ảnh hiện trường xả thải chui và gửi phản ánh lên hệ thống.
+Quy trình xử lý phản ánh (Incident Workflow Engine): Quản lý trạng thái xử lý phản ánh từ lúc tiếp nhận, phân công, cập nhật kết quả đến khi đóng hồ sơ.
+Trực Quan Hóa Quản Trị và Bảo Mật (Executive Dashboard và Security)
+Trung tâm điều hành thông minh (Admin Dashboard): Hiển thị các chỉ số KPI: Tổng lượng nước thải/ngày toàn thành phố, tỷ lệ tuân thủ QCVN, biểu đồ xu hướng ô nhiễm 2020 – 2026 và Top 10 điểm xả thải nguy cơ cao.
+Bộ lọc thuộc tính và Không gian kết hợp (Spatial Multi-Criteria Query): Cho phép truy vấn phức hợp (ví dụ: "Tìm điểm xả thải dệt nhuộm có lưu lượng > 1000 m³/ngày, cách sông Sài Gòn < 2km, có COD vượt ngưỡng trong quý 3/2025").
+Phân quyền và Lịch sử dữ liệu (RBAC và Audit Trail): Phân quyền thao tác theo vai trò (Cộng đồng, Cán bộ, Lãnh đạo) và tự động lưu vết lịch sử cập nhật dữ liệu.
+Về tính năng GIS và Quản lý môi trường
+Số hóa và quản lý tập trung cơ sở dữ liệu không gian đa lớp (Multi-layer Spatial GIS):
+Đồng bộ và hiển thị đa dạng các lớp dữ liệu không gian trên hệ tọa độ chuẩn VN-2000 (kinh tuyến trục TP.HCM 105°45', múi chiếu 3°) và WGS-84, bao gồm: ranh giới hành chính (Quận/Huyện, Phường/Xã), mạng lưới sông rạch nội thành và hệ thống sông Sài Gòn – Đồng Nai, lớp điểm xả thải (Point), đường ống dẫn xả thải (LineString) và vùng đệm bảo vệ nguồn nước (Polygon).
+Chuẩn hóa và lưu trữ toàn bộ hồ sơ thuộc tính chi tiết: thông tin pháp lý doanh nghiệp, mã số thuế, loại hình sản xuất, giấy phép môi trường, lưu lượng xả thải thiết kế vs. thực tế, công nghệ xử lý nước thải áp dụng và danh mục nguồn tiếp nhận.
+Tích hợp tính năng Geocoding và Reverse Geocoding giúp tự động định vị tọa độ địa lý dựa trên địa chỉ hành chính và ngược lại khi khởi tạo hồ sơ cơ sở xả thải mới.
+Giám sát môi trường thời gian thực và tự động hóa cảnh báo (Real-time Monitoring và Auto Alerting):
+Quản lý và trực quan hóa chuỗi dữ liệu quan trắc lịch sử giai đoạn 2020 – 2026, kết hợp mô phỏng luồng dữ liệu thời gian thực (Live Streaming) các thông số chất lượng nước thải: pH, BOD5, COD, TSS, Amoni (NH4)Tổng Cặn lơ lửng, Kim loại nặng và lưu lượng xả
+Tự động hóa công cụ đối sánh chỉ số quan trắc với Quy chuẩn Kỹ thuật Quốc gia (QCVN 40:2011/BTNMT, QCVN 14:2008/BTNMT), tự động tính toán hệ số vùng/lưu lượng (Kq, Kf) để xác định chính xác ngưỡng vi phạm cho từng cơ sở.
+Phân cấp cảnh báo trực quan bằng mã màu sinh động trên bản đồ tương tác (Xanh: Đạt chuẩn, Vàng: Ngưỡng cảnh báo nguy cơ, Đỏ: Vi phạm vượt QCVN); tự động kích hoạt thông báo đa kênh (In-app Notification, Email, Zalo/SMS) gửi tới cán bộ chuyên trách địa bàn ngay khi phát hiện chỉ số bất thường.
+Phân tích không gian chuyên sâu và mô phỏng diễn biến (Advanced Spatial Analytics):
+Phân tích vùng đệm ảnh hưởng (Buffer Zone Analysis): Thực thi các hàm không gian PostGIS (ST_Buffer, ST_DWithin) để thiết lập bán kính ảnh hưởng linh hoạt (100m, 500m, 1km, 5km) xung quanh điểm sự cố, tự động truy vấn và lập danh sách các đối tượng nhạy cảm nằm trong phạm vi đe dọa (trạm thu nước cấp sinh hoạt, khu dân cư, vùng nuôi trồng thủy sản).
+Bản đồ mật độ ô nhiễm (Heatmap Analysis): Trực quan hóa các "điểm nóng" (Hotspots) tập trung nhiều nguồn thải nguy cơ cao hoặc chuỗi vi phạm kéo dài bằng thuật toán Kernel Density Estimation (KDE).
+Phân tích lan truyền theo dòng chảy (Hydrological Network Tracking): Mô phỏng hướng dịch chuyển của chất ô nhiễm theo mạng lưới dòng chảy sông rạch TP.HCM (Upstream/Downstream Tracking) hỗ trợ việc khoanh vùng nguồn xả chui khi phát hiện ô nhiễm đoạn sông.
+Diễn tiến thời gian - không gian (Spatiotemporal Time-Slider): Tích hợp thanh trượt thời gian cho phép người quản lý tái hiện và so sánh diễn biến thay đổi mật độ xả thải và mức độ ô nhiễm theo từng tháng, quý, năm từ 2020 đến 2026.
+Truy vấn phức hợp và Hỗ trợ ra quyết định (Spatial Multi-Criteria Query và Spatial BI):
+Xây dựng bộ lọc không gian - thuộc tính kết hợp cho phép thực hiện các câu truy vấn đa điều kiện phức tạp (ví dụ: "Tìm tất cả cơ sở dệt nhuộm có lưu lượng > 1.000 /ngày, nằm trong bán kính 1km tính từ sông Sài Gòn, có thông số COD vi phạm trong Quý III/2025").
+Trung tâm điều hành thông minh (Executive Admin Dashboard) hiển thị trực quan các biểu đồ chỉ số KPI: Tổng lượng phát thải/ngày toàn thành phố, tỷ lệ tuân thủ quy chuẩn môi trường, biểu đồ xu hướng ô nhiễm 6 năm (2020 – 2026) và danh sách Top 10 đơn vị có nguy cơ rủi ro cao nhất.
+Tác nghiệp thực địa và Tiếp nhận phản ánh cộng đồng (Field Operations và Crowdsourcing):
+Cổng phản ánh môi trường dành cho người dân: Tự động bắt tọa độ GPS hiện tại trên thiết bị di động, cho phép chụp ảnh/quay video hiện trường xả thải chui và gửi phản ánh trực tuyến.
+Quy trình xử lý sự cố (Incident Workflow Engine): Theo dõi toàn bộ vòng đời phản ánh từ lúc tiếp nhận, phân công cán bộ kiểm tra thực địa, cập nhật kết quả xử lý đến khi đóng hồ sơ minh bạch.
+Hỗ trợ ứng dụng dạng Progressive Web App (PWA) phục vụ cán bộ thanh tra ghi nhận nhật ký kiểm tra và kết quả đo nhanh thực địa ngay cả khi không có kết nối Internet (Offline Mode) và tự động đồng bộ khi có mạng.
+Nhập/Xuất và Trao đổi dữ liệu chuẩn GIS (Data I/O và Interoperability):
+Nhập/xuất dữ liệu bảng thuộc tính và chỉ số quan trắc định kỳ qua tệp Excel/CSV linh hoạt theo biểu mẫu chuẩn.
+Trích xuất tự động báo cáo thống kê định kỳ, biên bản kiểm tra xả thải định dạng PDF có đính kèm ảnh chụp bản đồ không gian động (Dynamic Map Snapshot), mã QR Code xác thực và chữ ký số.
+Sản phẩm phần mềm ứng dụng
+Frontend Web GIS (React.js + Leaflet.js): Giao diện Web Responsive chuẩn (Desktop/Mobile) vận hành trực tuyến, bản đồ tương tác đa lớp (bật/tắt lớp dữ liệu, thu/phóng, đo khoảng cách/diện tích), Popup tra cứu thông tin và biểu đồ lịch sử xả thải trực quan.
+Backend RESTful API (Python + FastAPI): API hiệu năng cao, xác thực bảo mật JWT/RBAC, tích hợp thư viện GeoPandas/Shapely xử lý toán không gian và module tự động đối sánh QCVN.
+Cơ sở dữ liệu PostGIS (PostgreSQL): Lưu trữ tập trung dữ liệu không gian (GEOMETRY) và thuộc tính; tối ưu truy vấn bằng chỉ mục GiST; tự động lưu vết lịch sử chỉnh sửa (Audit Trail).
+Web App Tác nghiệp và Crowdsourcing: Ứng dụng Web chạy trực tiếp trên trình duyệt thiết bị di động, hỗ trợ cán bộ cập nhật nhật ký thực địa và cổng tiếp nhận phản ánh môi trường gắn thẻ vị trí GPS cho người dân.
+Smart Dashboard và Reporting Engine: Bảng điều khiển quản trị (Chart.js), tự động trích xuất báo cáo thống kê Excel và biên bản kiểm tra PDF (đính kèm mã QR và snapshot bản đồ).
+Sản phẩm tài liệu học thuật
+Báo cáo thuyết minh Đồ án chuyên ngành: Quyển báo cáo đồ án hoàn chỉnh (dạng .docx và .pdf) được biên soạn chuẩn theo quy định về cấu trúc, trình bày và định dạng tài liệu của Trường Đại học Tài nguyên và Môi trường TP.HCM.
+Nội dung
+LỜI MỞ ĐẦU
+Thành phố Hồ Chí Minh là trung tâm kinh tế, văn hóa và công nghiệp lớn nhất cả nước. Cùng với tốc độ đô thị hóa và phát triển công nghiệp nhanh chóng, lượng nước thải phát sinh từ các khu chế xuất, khu công nghiệp và cơ sở sản xuất kinh doanh dịch vụ đang gia tăng không ngừng, gây áp lực trực tiếp lên mạng lưới sông rạch và nguồn nước mặt vùng hạ lưu sông Sài Gòn – Đồng Nai. Giai đoạn 2020 – 2026 ghi nhận bước chuyển biến quan trọng trong công tác bảo vệ môi trường với việc đi vào cuộc sống của Luật Bảo vệ Môi trường 2020 cùng hệ thống Quy chuẩn Kỹ thuật Quốc gia (QCVN). Tuy nhiên, công tác quản lý các điểm xả thải tại nhiều cơ quan quản lý chuyên trách hiện nay vẫn gặp nhiều thách thức do dữ liệu còn phân tán dưới dạng tài liệu giấy hoặc tệp bảng tính rời rạc. Việc thiếu một công cụ quản lý không gian tập trung khiến công tác theo dõi vị trí, tra cứu lịch sử chất lượng xả thải và khoanh vùng nguy cơ ô nhiễm khi xảy ra sự cố còn gặp nhiều hạn chế.
+Trước thực trạng đó, việc ứng dụng công nghệ thông tin nói chung và Hệ thống Thông tin Địa lý trên nền tảng Web (Web GIS) nói riêng được xem là giải pháp then chốt. Web GIS cho phép tích hợp, lưu trữ, truy vấn và trực quan hóa đồng thời dữ liệu tọa độ không gian (Point, LineString) và các thông số thuộc tính môi trường (pH, BOD5, COD, TSS, Amoni...). Việc kết hợp các công nghệ hiện đại bao gồm thư viện bản đồ tương tác Leaflet.js, React.js trên giao diện người dùng, kết hợp với dịch vụ máy chủ Python FastAPI và cơ sở dữ liệu không gian PostgreSQL/PostGIS cho phép số hóa toàn bộ mạng lưới nguồn thải, tự động hóa quy trình đối sánh tiêu chuẩn môi trường và hỗ trợ ra quyết định nhanh chóng, chính xác.
+Từ lý do trên, đề tài “Xây dựng hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường trên địa bàn TP. Hồ Chí Minh giai đoạn 2020 – 2026” được thực hiện nhằm giải quyết các bài toán thực tiễn trong công tác quản lý tài nguyên và môi trường đô thị. Hệ thống hướng tới việc nâng cao hiệu quả giám sát của cơ quan chuyên trách thông qua các tính năng tiên tiến như: khoanh vùng đệm ảnh hưởng ô nhiễm (ST_Buffer), theo dõi chỉ số môi trường, phân cấp cảnh báo vi phạm QCVN tự động, lập bảng điều khiển quản trị (Dashboard) và cung cấp kênh tương tác giúp người dân gửi phản ánh hiện trường kèm vị trí GPS. Đồ án được cấu trúc thành 3 chương chính cùng phần Mở đầu, Kết luận và Danh mục tài liệu tham khảo:
+Chương 1. Tổng quan tài liệu: Trình bày tổng quan về công tác quản lý xả thải tại TP.HCM, hệ thống quy chuẩn môi trường QCVN, cơ sở lý thuyết Web GIS và các công nghệ phát triển hệ thống (React.js, FastAPI, PostgreSQL/PostGIS, Leaflet.js).
+Chương 2. Phương pháp thực hiện: Phân tích chi tiết yêu cầu hệ thống, quy trình nghiệp vụ giám sát xả thải, bộ sơ đồ thiết kế phần mềm UML, mô hình cơ sở dữ liệu không gian ERD và kiến trúc ứng dụng Web GIS.
+Chương 3. Cài đặt thực nghiệm: Mô tả chi tiết quá trình lập trình hệ thống, xây dựng cơ sở dữ liệu PostGIS, kết nối RESTful API, thiết kế giao diện bản đồ tương tác, thử nghiệm các tính năng phân tích không gian và đánh giá kết quả kiểm thử.
+CHƯƠNG 1: TỔNG QUAN
+Tổng quan về công tác quản lý xả thải môi trường tại TP. Hồ Chí Minh
+Thực trạng phát sinh nước thải và áp lực môi trường: TP. Hồ Chí Minh là trung tâm kinh tế – công nghiệp lớn nhất cả nước với hàng nghìn cơ sở sản xuất, khu chế xuất và khu công nghiệp đang hoạt động. Sự gia tăng nhanh chóng của các hoạt động kinh tế dẫn đến lưu lượng nước thải phát sinh liên tục tăng cao, đổ ra mạng lưới sông rạch nội thành và dòng chính sông Sài Gòn – Đồng Nai. Việc kiểm soát nguồn thải không chỉ dừng lại ở số lượng cơ sở mà còn ở tính đa dạng của các thông số ô nhiễm (pH, BOD5, COD, TSS, Amoni, kim loại nặng).
+Khung pháp lý và Quy chuẩn Kỹ thuật Quốc gia: Công tác quản lý xả thải hiện nay dựa trên Luật Bảo vệ Môi trường 2020 cùng các văn bản hướng dẫn thi hành. Các cơ sở xả thải bắt buộc phải tuân thủ ngưỡng quy định tại các Quy chuẩn Kỹ thuật Quốc gia:
+QCVN 40:2011/BTNMT: Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp, áp dụng quy định giá trị tối đa cho phép của các thông số ô nhiễm dựa trên hệ số dung tích nguồn tiếp nhận (Kq) và hệ số lưu lượng nguồn thải (Kf).
+QCVN 14:2008/BTNMT: Quy chuẩn kỹ thuật quốc gia về nước thải sinh hoạt, áp dụng cho các cơ sở dịch vụ, tòa nhà thương mại và khu dân cư.
+Thách thức trong công tác quản lý truyền thống: Phương thức quản lý lưu trữ hồ sơ bằng văn bản giấy hoặc tệp bảng tính rời rạc khiến việc tra cứu lịch sử xả thải tốn nhiều thời gian. Việc thiếu công cụ trực quan hóa vị trí địa lý làm hạn chế khả năng đánh giá phạm vi ảnh hưởng khi xảy ra sự cố ô nhiễm và gây khó khăn cho sự phối hợp giữa cán bộ thanh tra địa bàn và cấp quản lý Sở.
+Tổng quan về công nghệ Web GIS trong quản lý môi trường
+Khái niệm và kiến trúc Web GIS: Web GIS là sự kết hợp giữa công nghệ Hệ thông tin Địa lý (GIS) và nền tảng Web. Kiến trúc cơ bản gồm ba lớp chính:
+Lớp giao diện (Client Layer): Hiển thị bản đồ, tiếp nhận tương tác người dùng và gửi yêu cầu truy vấn đến máy chủ.
+Lớp ứng dụng (Server Layer): Tiếp nhận yêu cầu, thực thi các phép toán logic/không gian và trả về dữ liệu.
+Lớp dữ liệu (Database Layer): Lưu trữ tập trung dữ liệu thuộc tính và dữ liệu tọa độ không gian.
+Ưu điểm của Web GIS so với GIS truyền thống:
+Khả năng truy cập rộng rãi: Người dùng chỉ cần trình duyệt Web trên máy tính hoặc thiết bị di động, không cần cài đặt các phần mềm GIS thương mại phức tạp trên máy trạm (như ArcGIS Desktop, MapInfo).
+Cập nhật dữ liệu thời gian thực: Dữ liệu thuộc tính và tọa độ không gian được đồng bộ tập trung, giúp cán bộ quản lý truy xuất thông tin mới nhất tại mọi thời điểm.
+Tăng cường chia sẻ thông tin: Hỗ trợ phân quyền truy cập đa dạng cho lãnh đạo, cán bộ thực địa và tiếp nhận phản ánh trực tiếp từ cộng đồng.
+Tổng quan về các công nghệ sử dụng
+Cơ sở dữ liệu không gian PostgreSQL / PostGIS: PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở mạnh mẽ. Khi tích hợp tiện ích mở rộng PostGIS, hệ thống bổ sung khả năng lưu trữ các kiểu dữ liệu hình học không gian (Point, LineString, Polygon) và cung cấp hàng loạt hàm xử lý không gian chuẩn OGC như ST_Buffer (tạo vùng đệm), ST_DWithin (truy vấn bán kính) cùng chỉ mục không gian GiST giúp tối ưu hóa tốc độ truy vấn trên tập dữ liệu lớn.
+Phát triển Backend API với Python và FastAPI: FastAPI là một Web framework hiện đại cho Python, đạt hiệu năng cao nhờ hỗ trợ bất đồng bộ (Asynchronous). FastAPI giúp xây dựng các dịch vụ RESTful API chuẩn hóa, dễ dàng tích hợp các thư viện xử lý dữ liệu và không gian trong hệ sinh thái Python như GeoPandas, Shapely để thực hiện tự động hóa các bài toán tính toán QCVN và truy vấn địa lý.
+Phát triển Frontend bản đồ tương tác với React.js và Leaflet.js:
+React.js: Thư viện JavaScript mã nguồn mở giúp xây dựng giao diện người dùng theo dạng thành phần (Component-based), tối ưu hóa tốc độ phản hồi và trải nghiệm người dùng.
+Leaflet.js: Thư viện bản đồ tương tác nhẹ, tối ưu hiệu năng cho trình duyệt Web và di động, hỗ trợ hiển thị đa lớp bản đồ, tùy biến Marker, Popup tra cứu và vẽ các đối tượng không gian.
+Đánh giá các hệ thống liên quan và định hướng đề tài
+Đánh giá các ứng dụng hiện có: Nhiều phần mềm quản lý môi trường hiện nay mới dừng lại ở mức quản lý cơ sở dữ liệu thuộc tính dạng danh mục hoặc chỉ hiển thị vị trí đơn giản trên bản đồ tĩnh. Một số hệ thống GIS chuyên dụng chưa tối ưu giao diện trên thiết bị di động, thiếu công cụ tự động đối sánh chỉ số quan trắc với chuẩn QCVN động và chưa có giải pháp trích xuất báo cáo biên bản kiểm tra kèm snapshot bản đồ.
+Định hướng hoàn thiện của đề tài: Đề tài tập trung xây dựng một hệ thống Web GIS hoàn chỉnh trên địa bàn TP.HCM giai đoạn 2020 – 2026, kết hợp giữa quản lý không gian đa lớp, phân tích vùng đệm ảnh hưởng sự cố (ST_Buffer), tự động hóa cảnh báo vượt ngưỡng QCVN, trích xuất báo cáo PDF/Excel và cung cấp cổng tiếp nhận phản ánh ô nhiễm tích hợp tọa độ GPS dành cho người dân.
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ PHƯƠNG PHÁP THỰC HIỆN
+Quy trình nghiệp vụ và Phân tích yêu cầu hệ thống
+Quy trình nghiệp vụ quản lý và xử lý sự cố xả thải:
+Thu thập và cập nhật dữ liệu: Cán bộ quản lý cập nhật hồ sơ doanh nghiệp, vị trí điểm xả thải và định kỳ nhập dữ liệu quan trắc (pH, BOD5, COD, TSS, Amoni) vào hệ thống.
+Giám sát và kiểm tra QCVN: Hệ thống tự động tính toán, đối sánh nồng độ chất ô nhiễm thực tế với giá trị tối đa cho phép   theo quy chuẩn (QCVN 40:2011/BTNMT hoặc QCVN 14:2008/BTNMT).
+Phát hiện và Cảnh báo sự cố: Ngay khi phát hiện chỉ số vượt ngưỡng, hệ thống đổi trạng thái Marker trên bản đồ sang màu đỏ và gửi thông báo tự động (Email, In-app) đến cán bộ chuyên trách địa bàn.
+Phân tích vùng đệm và Tiếp nhận phản ánh: Khi xảy ra sự cố, cán bộ kích hoạt công cụ phân tích vùng đệm (ST_Buffer) để xác định bán kính ảnh hưởng. Đồng thời, hệ thống tiếp nhận phản ánh vi phạm từ người dân qua cổng thông tin cộng đồng để phân công cán bộ kiểm tra thực địa.
+Phân tích yêu cầu chức năng (Use Case):
+Nhóm chức năng Quản lý Bản đồ GIS: Cho phép bật/tắt các lớp dữ liệu không gian (ranh giới TP.HCM, sông rạch, điểm xả thải, đường ống), thu/phóng, đo khoảng cách, tra cứu thuộc tính khi click trực tiếp trên bản đồ.
+Nhóm chức năng Giám sát và Phân tích Không gian: Xem biểu đồ lịch sử xả thải 2020–2026, khoanh vùng đệm ảnh hưởng ô nhiễm (ST_Buffer), tua lại diễn tiến thời gian (Time-Slider) và truy vấn phức hợp đa điều kiện.
+Nhóm chức năng Tiếp nhận Phản ánh: Cho phép người dân gửi vị trí GPS hiện tại, tải ảnh hiện trường xả thải chui và theo dõi tiến độ xử lý.
+Nhóm chức năng Quản trị và Báo cáo: Quản lý người dùng và phân quyền RBAC, nhập/xuất dữ liệu bảng Excel, trích xuất biên bản kiểm tra định dạng PDF tích hợp mã QR và ảnh chụp bản đồ không gian.
+Phân tích yêu cầu phi chức năng:
+Hiệu năng: Thời gian phản hồi của các dịch vụ API truy vấn không gian ; bản đồ phản hồi mượt mà khi hiển thị hàng nghìn đối tượng điểm.
+Tương thích và An toàn: Giao diện chuẩn Responsive UI hoạt động trực tuyến mượt mà trên cả máy tính bàn và thiết bị di động; mã hóa mật khẩu bằng thuật toán Bcrypt và xác thực truy cập bằng JWT (JSON Web Token).
+2.2 Kiến trúc tổng thể và Thiết kế phần mềm
+Kiến trúc hệ thống 3 lớp (3-Tier Architecture):
+Lớp giao diện (Presentation Layer - Frontend): Xây dựng bằng React.js kết hợp thư viện Leaflet.js. Đảm nhận nhiệm vụ hiển thị giao diện bản đồ tương tác, các biểu đồ thống kê Chart.js và tiếp nhận thao tác từ người dùng.
+Lớp xử lý nghiệp vụ (Application Layer - Backend API): Xây dựng trên nền tảng Python FastAPI. Đảm nhận việc xử lý logic nghiệp vụ, đối sánh quy chuẩn QCVN, phân quyền bảo mật và sử dụng các thư viện GeoPandas/Shapely để chuẩn hóa dữ liệu không gian.
+Lớp dữ liệu (Database Layer): Hệ quản trị cơ sở dữ liệu PostgreSQL tích hợp tiện ích mở rộng PostGIS. Lưu trữ tập trung cả dữ liệu thuộc tính và dữ liệu tọa độ địa lý dưới dạng hình học (GEOMETRY).
+2.2.2 Thiết kế các sơ đồ UML chính:
+Sơ đồ Use Case
+Sơ đồ Activity
+Sơ đồ Sequence
+Sơ đồ Class
+Thiết kế cơ sở dữ liệu
+Kiến trúc hệ thống
+Thiết kế giao diện
+Thiết kế Cơ sở dữ liệu không gian PostGIS
+Mô hình quan hệ thực thể không gian (Spatial ERD): Cơ sở dữ liệu được thiết kế bao gồm các thực thể chính liên kết với nhau qua các khóa ngoại:
+co_so_xa_thai (1) <---> (N) diem_xa_thai
+diem_xa_thai (1) <---> (N) quan_trac_moi_truong
+quan_huyen (1) <---> (N) co_so_xa_thai
+nguoi_dung (1) <---> (N) phan_anh_cong_dong
+Cấu trúc chi tiết các bảng dữ liệu cốt lõi:
+Bảng diem_xa_thai (Lưu trữ vị trí không gian điểm xả):
+Bảng quan_trac_moi_truong (Lưu trữ chỉ số ô nhiễm):
+Phương pháp tính toán và Thuật toán xử lý không gian
+Thuật toán phân tích vùng đệm (ST_Buffer):
+Để xác định danh sách các đối tượng bị ảnh hưởng khi xảy ra sự cố tại một điểm xả thải có tọa độ , hệ thống thực thi câu lệnh SQL không gian sử dụng hệ tọa độ phẳng VN-2000 hoặc chuyển đổi đơn vị độ bán kính trên WGS-84:
+Thuật toán đối sánh Quy chuẩn Môi trường QCVN tự động
+Phương pháp Chuyển đổi tọa độ và Geocoding:
+Hệ thống được tích hợp các thư viện xử lý dữ liệu không gian chuyên sâu nhằm đảm bảo tính chuẩn xác và đồng bộ trong việc chuyển đổi qua lại giữa các hệ tọa độ địa lý. Cụ thể, hệ thống hỗ trợ chuẩn hóa dữ liệu từ hệ tọa độ quốc tế WGS-84 (EPSG:4326) — chuẩn đầu ra phổ biến trên các nền tảng bản đồ Web tương tác — sang hệ tọa độ quốc gia VN-2000 kinh tuyến trục TP.HCM (EPSG:5899, kinh tuyến trục 105°45', múi chiếu 3°) phục vụ công tác quản lý chuyên ngành và lưu trữ hồ sơ địa chính chính thức tại địa phương.
+Song song đó, để tối ưu hóa trải nghiệm người dùng và giảm thiểu sai sót do nhập liệu thủ công, dịch vụ định vị địa lý ngược/xuôi (Geocoding Service) cũng được tích hợp trực tiếp vào quy trình làm việc. Nhờ cơ chế này, hệ thống có khả năng tự động phân tích và chuyển hóa các chuỗi địa chỉ hành chính dạng văn bản (bao gồm chi tiết thông tin số nhà, tên đường, phường/xã, quận/huyện) thành cặp tọa độ địa lý chính xác (Vĩ độ - Latitude, Kinh độ - Longitude) ngay tại thời điểm khởi tạo hoặc cập nhật mới hồ sơ cơ sở xả thải. Điều này giúp đẩy nhanh tiến độ xử lý dữ liệu, đồng thời hỗ trợ hiệu quả cho việc hiển thị trực quan trí vị trí xả thải trên bản đồ số.
+CHƯƠNG 3. CÀI ĐẶT VÀ THỰC NGHIỆM
+Môi trường phát triển và Cấu hình hệ thống
+Hạ tầng phần cứng và phần mềm:
+Hệ điều hành máy chủ: Windows 11.
+Hệ quản trị CSDL: PostgreSQL 15 tích hợp tiện ích không gian PostGIS 3.3.
+Môi trường Backend: Python 3.10+, framework FastAPI 0.100+, Uvicorn ASGI Web Server.
+Môi trường Frontend: Node.js 18+, React.js 18, Vite build tool, Tailwind CSS.
+Thư viện GIS và Bản đồ: Leaflet.js 1.9, GeoPandas 0.13, Shapely 2.0.
+Công cụ kiểm thử và Đóng gói: Postman, Swagger UI, Git.
+Structure cấu trúc thư mục mã nguồn hệ thống:
+backend/: Mã nguồn máy chủ FastAPI (chứa các phân hệ api/, core/, models/, services/ xử lý toán không gian và xuất báo cáo PDF/Excel).
+frontend/: Mã nguồn giao diện React.js (chứa các thành phần components/Map/, components/Dashboard/, components/Reports/).
+database/: Các kịch bản SQL khởi tạo CSDL, nạp dữ liệu ranh giới hành chính TP.HCM và hàm PostGIS.
+Cài đặt Cơ sở dữ liệu không gian PostGIS
+3.2.1.Khởi tạo CSDL và kích hoạt mở rộng không gian
+3.2.2.Xây dựng bảng và chỉ mục không gian (Spatial Index)
+3.2.3.Nạp dữ liệu không gian nền TP. Hồ Chí Minh:
+Hệ thống nạp thành công các lớp dữ liệu nền không gian bao gồm: ranh giới 22 quận/huyện/TP. Thủ Đức, mạng lưới sông rạch nội thành và hệ thống sông Sài Gòn – Đồng Nai, lớp điểm xả thải (hơn 500 điểm xả thải cơ sở sản xuất giai đoạn 2020 – 2026) được chuẩn hóa về hệ tọa độ WGS-84 (SRID = 4326).
+Lập trình dịch vụ Backend API (FastAPI)
+3.3.1.Xây dựng RESTful API phân tích vùng đệm (ST_Buffer): Thực thi endpoint xử lý yêu cầu tính toán vùng đệm không gian khi xảy ra sự cố ô nhiễm:
+3.3.2.Module tự động đối sánh Quy chuẩn QCVN 40:2011/BTNMT: Mã nguồn tiếp nhận kết quả quan trắc, tự động tính toán Cmax = C x Kq x Kf và trả về kết quả phân loại
+3.3.3. Phân hệ trích xuất báo cáo PDF và Excel:
+Trích xuất Excel: Sử dụng thư viện pandas và openpyxl tạo báo cáo thống kê danh sách điểm xả, chuỗi số liệu quan trắc theo khoảng thời gian tùy chọn (2020 – 2026).
+Trích xuất biên bản PDF: Sử dụng thư viện ReportLab tự động tạo biên bản kiểm tra xả thải thực địa, tích hợp mã QR Code chứa liên kết xác thực hồ sơ và hình ảnh chụp nhanh bản đồ tĩnh (Dynamic Map Snapshot).
+Phát triển Giao diện Web GIS Tương tác (React.js + Leaflet)
+Bản đồ tương tác đa lớp và Phân loại màu Marker:
+Sử dụng react-leaflet hiển thị nền bản đồ OpenStreetMap/Google Satellite.
+Tự động thay đổi màu biểu tượng dựa trên thuộc tính trang_thai_qcvn trả về từ Backend:
+Màu xanh: Cơ sở xả thải đạt chuẩn QCVN.
+Màu vàng: Cơ sở có thông số ô nhiễm tiệm cận ngưỡng cảnh báo.
+Màu đỏ: Cơ sở vi phạm vượt chuẩn QCVN (kích hoạt hiệu ứng nhấp nháy thu hút sự chú ý).
+Thanh trượt diễn tiến thời gian (Spatiotemporal Slider):
+Thành phần giao diện cho phép chọn khoảng thời gian từ tháng 01/2020 đến tháng 12/2026. Khi kéo thanh trượt, bản đồ tự động gửi Request lọc chuỗi dữ liệu lịch sử và cập nhật ngay lập tức vị trí, mật độ ô nhiễm trên bản đồ.
+Cổng tiếp nhận phản ánh môi trường từ cộng đồng: Giao diện tối ưu hiển thị mượt mà trên trình duyệt di động cho phép người dân:
+Nhấn nút "Lấy vị trí hiện tại" để tự động bắt tọa độ GPS từ thiết bị.
+Tải lên hình ảnh/video hiện trường ô nhiễm.
+Nhập mô tả và gửi phản ánh trực tiếp về hệ thống xử lý.
+Kết quả kịch bản thử nghiệm và Đánh giá hệ thống
+Thử nghiệm kịch bản 1: Thao tác bản đồ và Truy vấn điểm xả thải:
+Thao tác: Người dùng mở giao diện Web, thực hiện bật/tắt lớp sông rạch TP.HCM, phóng to đến khu vực KCN Tân Bình và click trực tiếp vào điểm xả thải của Công ty X.
+Kết quả: Cửa sổ Popup hiển thị đầy đủ thông tin thuộc tính (Tên công ty, Mã số thuế, Nguồn tiếp nhận là Kênh Tham Lương, Lưu lượng 1.200 /ngày) và biểu đồ diễn biến COD 6 tháng gần nhất. Thời gian phản hồi <200 ms.
+Thử nghiệm kịch bản 2: Tự động phát hiện vi phạm QCVN và Cảnh báo:
+Thao tác: Nhập mẫu quan trắc mới cho Điểm xả D1  với thông số COD=180 mg/L (Cmax =120 mg/L).
+Kết quả: Hệ thống tự động chuyển trạng thái mẫu sang VI_PHAM, đổi Marker trên bản đồ sang màu đỏ, đồng thời phát thông báo cảnh báo In-app và tự động gửi Email đến cán bộ quản lý địa bàn.
+Thử nghiệm kịch bản 3: Phân tích vùng đệm sự cố ST_Buffer:
+Thao tác: Chọn điểm sự cố tràn dầu/hóa chất tại sông Sài Gòn, chọn bán kính R = 1.000m
+Kết quả: Bản đồ vẽ một vùng hình tròn Polygon bán kính 1.000m phủ lên khu vực ảnh hưởng, đồng thời hệ thống trích xuất danh sách gồm 01 Trạm thu nước thô cấp sinh hoạt và 02 khu vực nuôi trồng thủy sản nằm trong vùng đe dọa.
+Đánh giá tổng quan hệ thống:
+KẾT LUẬN VÀ KIẾN NGHỊ
+Kết luận về đề cương nghiên cứu
+Đề cương đồ án chuyên ngành “Xây dựng hệ thống Web GIS quản lý và giám sát các điểm xả thải môi trường trên địa bàn TP. Hồ Chí Minh giai đoạn 2020 – 2026” đã hoàn thành việc xác định khung lý thuyết, mục tiêu và phương pháp luận làm cơ sở triển khai sản phẩm thực tế. Nội dung đề cương đã làm rõ các vấn đề cốt lõi:
+Xác định cơ sở khoa học và thực tiễn: Khảo sát đầy đủ hiện trạng quản lý xả thải tại TP.HCM, quy trình đối sánh QCVN (40:2011/BTNMT, 14:2008/BTNMT) và tính khả thi khi ứng dụng công nghệ Web GIS trong quản lý tài nguyên môi trường.
+Lựa chọn giải pháp công nghệ phù hợp: Lựa chọn mô hình kiến trúc 3 lớp vận hành trên hệ điều hành Windows, bao gồm Cơ sở dữ liệu PostgreSQL/PostGIS, máy chủ dịch vụ RESTful API bằng Python FastAPI và giao diện bản đồ tương tác React.js kết hợp Leaflet.js.
+Xây dựng lộ trình thực hiện rõ ràng: Phân chia chi tiết các mốc tiến độ trong 15 tuần từ khâu thiết kế CSDL, lập trình Backend/Frontend, đến kiểm thử kịch bản nghiệp vụ thực tế.
+Dự kiến đóng góp của đề tài khi hoàn thành
+Khi được triển khai theo đúng định hướng của đề cương, sản phẩm đồ án dự kiến mang lại các giá trị thực tiễn:
+Chuẩn hóa cơ sở dữ liệu:
+Lưu trữ và quản lý tập trung cơ sở dữ liệu không gian gồm ranh giới hành chính, mạng lưới sông rạch và tập dữ liệu mô phỏng chuẩn hóa của hơn 500 điểm xả thải trên địa bàn TP.HCM giai đoạn 2020 – 2026
+Tự động hóa nghiệp vụ: Tính toán chính xác ngưỡng Cmax}, tự động phân cấp cảnh báo vi phạm QCVN và hỗ trợ trích xuất báo cáo Excel/PDF đính kèm mã QR và snapshot bản đồ.
+Hỗ trợ ra quyết định: Cung cấp công cụ phân tích vùng đệm ảnh hưởng ô nhiễm (ST_Buffer), theo dõi diễn biến qua thanh trượt thời gian (Time-Slider) và cổng tiếp nhận phản ánh môi trường từ người dân qua vị trí GPS.
+Kiến nghị đề xuất
+Kiên trì bám sát lộ trình 12 tuần đã đề ra trong đề cương để đảm bảo tiến độ nghiệm thu đồ án.
+Phối hợp chặt chẽ với giảng viên hướng dẫn để chuẩn hóa tập dữ liệu quan trắc mẫu giai đoạn 2020 – 2026, đảm bảo tính chính xác cho các thuật toán truy vấn không gian PostGIS.
+Định hướng kết nối hệ thống với luồng dữ liệu IoT quan trắc tự động và tích hợp mô hình dự báo AI trong các giai đoạn phát triển nâng cấp sau này.
+DỰ KIẾN KẾ HOẠCH THỰC HIỆN
+TÀI LIỆU THAM KHẢO
+Bộ Tài nguyên và Môi trường (2011). Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp (QCVN 40:2011/BTNMT). Hà Nội.
+PGS.TS. Đỗ Văn Nhơn (2020). Giáo trình Phân tích và Thiết kế Hệ thống Thông tin. Nhà xuất bản Khoa học và Kỹ thuật.
+Bộ Tài nguyên và Môi trường (2011), QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
+Bộ Tài nguyên và Môi trường (2008), QCVN 14:2008/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải sinh hoạt.
+ThS. Ngô Hồng Sơn (2022). Lập trình Web với Python và Django. Nhà xuất bản Thông tin và Truyền thông.
+TS. Lê Minh Hoàng (2021). Cơ sở dữ liệu quan hệ và Hệ quản trị PostgreSQL/PostGIS. Nhà xuất bản Đại học Quốc gia TP. Hồ Chí Minh.
+Open Geospatial Consortium (OGC) (2023). Web Map Service (WMS) and Simple Features Specification for SQL Standard Documentation.
+Django Software Foundation (2024). GeoDjango Documentation - Geographic Web Framework with Python.
+Leaflet Open Source Community (2024). Leaflet - An Open-Source JavaScript Library for Interactive Maps.
+FastAPI Documentation (2026), High performance Python Web Framework.
+CÁC CƠ QUAN, ĐƠN VỊ CẦN LIÊN HỆ
+Khoa Công nghệ Thông tin – Trường Đại Học Tài Nguyên Và Môi Trường TP Hồ Chí Minh, 236B Lê Văn Sỹ, Phường Tân Sơn Hòa, TP. Hồ Chí Minh.
+GIẢNG VIÊN HƯỚNG DẪN	NGƯỜI LẬP ĐỀ CƯƠNG
+(ký và ghi rõ họ tên)
+TRƯỞNG BỘ MÔN
+Tên trường | Kiểu dữ liệu | Mô tả
+id | SERIAL (PK) | Mã định danh điểm xả thải
+ma_co_so | INT (FK) | Khóa ngoại liên kết bảng cơ sở
+ten_diem_xa | VARCHAR(255) | Tên vị trí điểm xả thải
+luu_luong_thiet_ke | DOUBLE PRECISION | Lưu lượng xả thải thiết kế (khối/ngày)
+nguon_tiep_nhan | VARCHAR(255) | Tên sông/rạch tiếp nhận nước thải
+geom | GEOMETRY(Point, 4326) | Tọa độ địa lý điểm xả thải (WGS-84)
+Tên trường | Kiểu dữ liệu | Mô tả
+id | SERIAL (PK) | Mã định danh mẫu quan trắc
+diem_xa_id | INT (FK) | Khóa ngoại liên kết điểm xả
+thoi_gian_do | TIMESTAMP | Thời điểm lấy mẫu quan trắc
+ph | FLOAT | Chỉ số pH
+bod5 | FLOAT | Nồng độ (mg/L)
+cod | FLOAT | Nồng độ  (mg/L)
+tss | FLOAT | Tổng chất rắn lơ lửng  (mg/L)
+nh4_plus | FLOAT | Nồng độ Amoni  (mg/L)
+trang_thai_qcvn | VARCHAR(50) | Kết quả: DAT, CANH_BAO, VI_PHAM
+Thời gian | Nội dung | Địa điểm thực hiện
+Tuần 1 | Khảo sát hiện trạng quản lý xả thải TP.HCM và đăng ký GVHD và tên đề tài | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 2 | Hoàn thiện và nộp đề cương cho Khoa . Khởi tạo dự án trên VS Code, cài đặt môi trường Python, Node.js và PostgreSQL. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 3 | Thu thập, chuẩn hóa dữ liệu địa lý nền TP.HCM (ranh giới, sông rạch) và điểm xả thải (2020–2026) nạp vào PostGIS. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 4 | Viết kịch bản Python trên VS Code gọi GEE API (earthengine-api) để lấy ảnh vệ tinh Sentinel-2 tính chỉ số nước mặt (NDWI). | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 5 | Nghiên cứu khung pháp lý QCVN (40:2011, 14:2008). Phân tích hệ thống: vẽ sơ đồ UML (Use Case, Sequence, Class) và ERD PostGIS. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 6 | Lập trình hàm PostGIS phân tích vùng đệm (ST_Buffer) và xây dựng công thức tự động hóa QCVN (Cmax = C x Kq x Kf). | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 7 | Trên VS Code: Lập trình Backend FastAPI, kết nối CSDL PostGIS, xây dựng API xác thực JWT/RBAC và CRUD điểm xả thải. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 8 | Lập trình Endpoint Backend đối sánh quy chuẩn QCVN tự động và module trích xuất báo cáo Excel/PDF (ReportLab) tích hợp QR Code. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 9 | Khởi tạo dự án Frontend (React.js + Leaflet.js + Tailwind CSS); tích hợp bản đồ tương tác, hiển thị các lớp dữ liệu nền và Popup thuộc tính. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 10 | Lập trình phân loại màu Marker (Màu xanh/Vàng/Đỏ), thanh trượt thời gian (Time-Slider 2020–2026) và Admin Dashboard (Chart.js).Lập trình Cổng tiếp nhận phản ánh môi trường từ người dân (gắn tọa độ GPS) và kết nối đồng bộ Frontend với RESTful API Backend. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 11 | Thử nghiệm 3 kịch bản thực tế (Kiểm tra QCVN, phân tích vùng đệm ST_Buffer, phản ánh hiện trường); đo lường hiệu năng và sửa lỗi. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 12 | Viết báo cáo đồ án: Lời mở đầu, Chương 1 (Tổng quan) và Chương 2 (Phương pháp thực hiện) và viết Chương 3 (Cài đặt thực nghiệm và Kết quả), Kết luận; rà soát và hoàn thiện toàn bộ bản báo cáo. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 13 | Xin nhận xét của GVHD, chỉnh sửa lần cuối, chuẩn bị đồ án và luyện tập bảo vệ trước hội đồng. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+Tuần 14 | Hội đồng báo cáo Đồ án chuyên ngành (theo lịch Khoa) | Khoa Công nghệ Thông tin
+Tuần 15 | Sửa chữa và bổ sung theo góp ý của Hội đồng. | Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+--- 278 paragraphs ---
